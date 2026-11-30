@@ -255,6 +255,23 @@ body[data-reseeded] .rule-strip span:first-child{display:none}
 #ranking-combined-box svg:has([aria-pressed=true]) .combined-marker[aria-pressed=false] .combined-box-dot{opacity:.27}
 .combined-marker[aria-pressed=true] .combined-box-dot{opacity:1;stroke:var(--ink);stroke-width:2}
 
+.rank-button .ranking-marker{border:0;border-radius:0;vertical-align:baseline}
+
+.season-header{position:sticky;top:0;z-index:21;background:var(--paper);display:grid;grid-template-columns:auto minmax(0,1fr) auto;padding:8px 0}
+.season-header .report-links{flex-wrap:wrap;gap:4px 14px;min-width:0}
+.season-header .season-menu .season-control{left:auto;right:0;max-height:calc(100dvh - 72px);overflow:auto}
+.season-header .season-control>label:not(:first-child){margin-top:8px}
+.season-header .trend-controls{min-width:0;margin-bottom:10px}
+.season-header .team-filter-row{display:grid;grid-template-columns:1fr}
+.season-header .trend-controls input{width:100%}
+html:has(.season-header){scroll-padding-top:86px}
+@media(max-width:760px){
+  .season-header{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}
+  .season-header .report-links{grid-column:1/-1;grid-row:2}
+  .season-header .season-menu{grid-column:2;grid-row:1}
+}
+.season-menu-links{display:grid;gap:6px;border-top:1px solid var(--rule);margin-top:12px;padding-top:10px}
+
 .conference-overview{margin-top:24px}.conference-chart{height:490px}.conference-page .intro{padding-bottom:14px}@media(max-width:760px){.conference-chart{height:380px}}
 </style></head><body><div class="page conference-page">
 <header class="masthead"><div class="brand"><span class="brand-dot" aria-hidden="true"></span>NCAA basketball analytics</div><nav class="report-links" aria-label="Main"><a id="seasons-link" href="index.html">Seasons</a><a href="teams.html">Teams</a><a aria-current="page" href="conferences.html">Conferences</a><a href="champions.html">Champions since 1988</a></nav></header>
