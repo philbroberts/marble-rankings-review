@@ -11,6 +11,20 @@
 @media(max-width:760px){.page{padding:20px 18px}.heading{display:block}h1{font-size:36px}.controls{min-width:0;margin-top:18px}.chart{height:365px}.legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.legend button{font-size:11px;padding:5px}.table-scroll{max-width:100%}table{min-width:580px}}
 .table-sort{border:0;background:none;padding:0;font:inherit;font-weight:600;color:inherit;white-space:nowrap}.sort-arrow{color:#89969c;font-weight:400}th[aria-sort="ascending"] .sort-arrow,th[aria-sort="descending"] .sort-arrow{color:#253f51}
 .coach-key{display:flex;flex-wrap:wrap;gap:10px 22px;margin:14px 0;font-size:12px}.coach-key>span{display:flex;gap:7px;align-items:center}
+.coach-summary{margin:12px 0}.coach-summary h2{font-size:15px;margin:0 0 4px}.coach-summary th,.coach-summary td{padding-block:3px}.coach-summary th[scope=row]{text-align:left;white-space:nowrap}
+:is(.rankings-controls,.season-control,.trend-controls,.controls) :is(select,input[type="search"],input[type="number"]){
+  min-width:0;
+  max-width:100%;
+  padding:4px 5px;
+  border:1px solid var(--rule,#dce2e1);
+  border-radius:4px;
+  background:var(--paper,#f7f6f1);
+  color:var(--ink,#172a3a);
+  font:inherit;
+  font-size:11px;
+  font-weight:400;
+}
+
 </style></head><body><main class="page">
 <nav style="display:flex;flex-wrap:wrap;gap:16px"><a href="index.html">← Season rankings</a><a href="teams.html">Teams</a><a href="conferences.html">Conferences</a><a href="champions.html">Champions</a></nav>
 <div class="heading"><div><h1>Championship seasons</h1><p id="scope" class="muted"></p></div><details><summary aria-label="Season filters">☰ Seasons</summary><!--TEAM_PICKER--><div class="controls"><label for="champion">Season</label><div><select id="champion"><option value="">All champions</option></select><button id="reset" type="button" title="Clear highlight (Esc)">Clear highlight</button></div></div></details></div>
@@ -71,7 +85,6 @@ function emphasize(){
     svg.append(path);
   }
   if(active){const source=paths.get(active);for(const cls of ["focus halo","focus"]){const path=source.cloneNode(false);path.removeAttribute("data-season");path.setAttribute("class",cls);path.style.opacity="1";if(cls.includes("halo"))path.setAttribute("stroke","white");svg.append(path);}}
-  if(isTeam)for(const button of $("legend").querySelectorAll("button"))button.setAttribute("aria-pressed",String(button.dataset.season===active));
   $("reset").disabled=!active;$("champions-chart").dataset.highlight=active||"";
 }
 function updateTableSelection(){
@@ -105,16 +118,43 @@ function inspect(event){
   const cursor=$("champions-chart").querySelector(".cursor");cursor.setAttribute("x1",x(day));cursor.setAttribute("x2",x(day));cursor.setAttribute("visibility","visible");
 }
 $("scope").textContent=isTeam?D.series[0].season_label+" through "+D.series.at(-1).season_label+" · "+series.length+" available D-I seasons"+(series.some(s=>s.in_progress)?" · latest season in progress":""):D.first_season+"–"+D.last_season+" title years · "+D.seasons+" completed seasons · "+series.length+" on-court winners (2013 vacated)";
-if(isTeam&&D.coach_legend){for(const entry of D.coach_legend){const item=node("span"),swatch=node("span");swatch.className="swatch";swatch.style.background=entry.color;item.append(swatch,node("span",entry.name));$("coach-key").append(item);}}
 if(isTeam)$("team-picker").addEventListener("change",event=>{location.href=event.target.value;});
 for(const s of [...series].reverse()){
   const option=node("option",s.label);option.value=s.season;$("champion").append(option);
-  if(!isTeam)continue;
-  const button=node("button"),swatch=node("span");swatch.className="swatch";swatch.style.background=s.color;button.type="button";button.dataset.season=s.season;button.append(swatch,node("span",s.label));button.addEventListener("click",()=>choose(String(s.season)));$("legend").append(button);
 
 }
 let sortKey="season",sortDirection=-1;
 const percentFormat=new Intl.NumberFormat("en-US",{style:"percent",minimumFractionDigits:1,maximumFractionDigits:1});
+function renderCoachStats(){
+  const groups=new Map();
+  for(const season of series){
+    const key=season.coach_status==="known"?season.coach_key:null;
+    if(!groups.has(key)){
+      groups.set(key,{name:key?season.coach_name:"Coach unassigned",color:season.color,seasons:0,wins:0,losses:0,closingTotal:0,closingCount:0});
+    }
+    const stats=groups.get(key);
+    stats.seasons++;
+    stats.wins+=season.wins;
+    stats.losses+=season.losses;
+    if(!season.in_progress&&season.games){
+      stats.closingTotal+=season.balance;
+      stats.closingCount++;
+    }
+  }
+  const stats=[...groups.values()];
+  stats.sort((a,b)=>(a.name==="Coach unassigned")-(b.name==="Coach unassigned")||b.seasons-a.seasons);
+  for(const {name,color,seasons,wins,losses,closingTotal,closingCount} of stats){
+    const row=node("tr"),coach=node("th"),swatch=node("span");
+    coach.scope="row";swatch.className="swatch";swatch.style.background=color;
+    coach.append(swatch," ",name);
+    const games=wins+losses;
+    row.append(coach,node("td",String(seasons)),node("td",wins+"–"+losses),
+      node("td",games?percentFormat.format(wins/games):"—"),
+      node("td",closingCount?format(closingTotal/closingCount):"—"));
+    $("coach-stats").append(row);
+  }
+}
+if(isTeam)renderCoachStats();
 function renderTable(){
   const ordered=[...series].sort((a,b)=>{
     const left=a[sortKey],right=b[sortKey];

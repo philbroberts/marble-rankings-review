@@ -15,11 +15,9 @@
 @media(max-width:760px){.trend-heading{flex-direction:column;gap:15px}.trend-heading h2{font-size:27px}.trend-controls{min-width:0;width:100%;max-width:none}.trend-controls input{font-size:16px}.season-trend{height:340px}.season-overview{margin-top:23px}.trend-readout{font-size:12px;gap:6px 10px}}
 
 /* Paired margin dots use one symmetric scale across the selected ledger. */
-.ledger-legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--muted);margin:0 0 10px}
 .legend-expected,.legend-actual{display:inline-block;border-radius:50%;flex-shrink:0}
-.legend-expected{width:9px;height:9px;border:1.5px solid #63727a;background:#fff}
-.legend-actual{width:8px;height:8px;background:#000;border:1px solid #63727a;margin-left:8px}
-.legend-actual.is-loss{background:#b43840;border-color:#9d2931}
+.legend-expected{width:6px;height:6px;border:1px solid #63727a;background:#fff}
+.legend-actual{width:6px;height:6px;background:#000}
 #ledger-scale{margin-left:6px}
 .ledger-dotplot{display:block;width:132px;height:24px;margin:0;overflow:visible}
 .history-table td{padding-top:6px;padding-bottom:6px;line-height:1.3}
@@ -37,8 +35,6 @@
 .ledger-zero{stroke:#9ba9ad;stroke-width:1;stroke-dasharray:2 2}
 .ledger-gap{stroke:#9ba6ad;stroke-width:3}
 .ledger-gap.ledger-gain{stroke:#376c9c}.ledger-gap.ledger-win-cost{stroke:#9ba6ad}.ledger-gap.ledger-loss{stroke:#ce7c37}
-.ledger-bar-keys{display:flex;flex-wrap:wrap;gap:4px 14px;flex-basis:100%;font-size:10px}
-.ledger-bar-key{display:inline-flex;align-items:center;gap:5px}.ledger-bar-swatch{display:inline-block;width:12px;height:3px;border-radius:1px}
 .ledger-bar-swatch.gain{background:#376c9c}.ledger-bar-swatch.win-cost{background:#9ba6ad}.ledger-bar-swatch.loss{background:#ce7c37}
 .ledger-expected{fill:#fff;stroke:#63727a;stroke-width:1.5}
 .ledger-actual{fill:#000;stroke:#000;stroke-width:.6}
@@ -49,6 +45,8 @@
 .trend-zone-boundary{stroke:#849198;stroke-width:1;stroke-dasharray:4 4;pointer-events:none}
 .trend-big-wins{pointer-events:none}
 .trend-big-win-marker{stroke:#fff;stroke-width:1.4;pointer-events:visiblePainted}
+.trend-before-meeting{stroke-width:2}
+.trend-after-meeting{stroke-width:1;stroke-dasharray:3 3;opacity:.55}
 .trend-big-win-leader{stroke:#829097;stroke-width:1}
 .season-trend .trend-big-win-score{fill:var(--ink);font-weight:700;paint-order:stroke;stroke:var(--paper);stroke-width:3;stroke-linejoin:round}
 
@@ -60,8 +58,7 @@
 .distribution-box{fill:#e8eceb;stroke:#9aa7ac;stroke-width:1}
 .distribution-median{stroke:#63727a;stroke-width:1.5}
 .distribution-zero{stroke:#aeb9bc;stroke-width:1;stroke-dasharray:2 3}
-.distribution-axis{stroke:#d9deda;stroke-width:1}
-.distribution-point{fill:var(--point-color,#7d8d95);opacity:.72;stroke:var(--paper);stroke-width:.4}
+.combined-box-dot.distribution-point{opacity:1;stroke:var(--paper);stroke-width:.4;pointer-events:all}
 .distribution-empty{font-size:11px;color:var(--muted)}
 
 .report-links{display:flex;gap:14px;align-items:center;font-size:12px}.report-links a{white-space:nowrap}@media(max-width:760px){.report-links{font-size:11px}}
@@ -75,10 +72,7 @@
 .chart .phase-rule{stroke:#9eaaaf;stroke-width:1;stroke-dasharray:3 5;opacity:.55}
 .chart .phase-label{font-size:10px;fill:#77858b}
 
-.distribution-legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin:3px 12px 8px;color:var(--muted);font-size:10px}
-.distribution-group{display:inline-flex;gap:5px;align-items:center}.distribution-swatch{width:7px;height:7px;border-radius:50%;flex-shrink:0}
 
-.distribution-point[data-season-group="ncaa"]{opacity:1}
 
 .history-table td.balance-cell{position:relative;padding-right:20px}.peak-balance{position:absolute;right:5px;top:50%;transform:translateY(-50%);font-size:9px;line-height:1;color:#929da3}
 
@@ -104,8 +98,8 @@
 .ranking-table [aria-sort="ascending"] button::after{content:"\2191";margin-left:3px}
 .ranking-table [aria-sort="descending"] button::after{content:"\2193";margin-left:3px}
 
-.ranking-table td{padding-block:2px;font-size:12px}
-.ranking-table .rank-button{min-height:20px;font-size:12px}
+.ranking-table td{padding-block:1px;font-size:12px}
+.ranking-table .rank-button{min-height:18px;font-size:12px}
 .ranking-hottest{font-size:11px;margin-right:2px}
 
 .ranking-table{table-layout:fixed}
@@ -116,34 +110,33 @@
 .ranking-filters input{margin:0;min-width:0}
 .ranking-filters select{width:100%;min-width:0;border:1px solid #c4cecf;background:var(--white);color:var(--ink);border-radius:6px;padding:7px 4px;font-size:12px}
 .ranking-table th,.ranking-table td{padding-inline:4px}
-.ranking-table .rank-button,.ranking-table .ranking-conference-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ranking-table .ranking-conference-name{color:var(--muted);font-size:10px;padding-inline:2px}
+.ranking-table .rank-button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ranking-table td.ranking-record{white-space:nowrap}
-.ranking-record-line{display:inline-grid;grid-template-columns:2ch auto 2ch auto;align-items:baseline}
+.ranking-record-line{display:inline-grid;grid-template-columns:2ch max-content 2ch 2.4ch;align-items:baseline;font-variant-numeric:tabular-nums}
+.ranking-record-dash{text-align:center}
 .ranking-record-losses{text-align:left}
-.ranking-record-line .ranking-big-wins{width:2ch;text-align:right}
-.ranking-table col.conference{width:34px}
-.ranking-table col.record{width:54px}
-.ranking-table :is(.ranking-record-heading,.ranking-record){text-align:left;padding-inline:3px}
+.ranking-record-line .ranking-big-wins{text-align:right}
+.rank-scroll{--rank-window-height:690px;container-type:inline-size;overflow-x:hidden}
+.ranking-table col:first-child{width:20%}
+.ranking-table :is(.ranking-record-heading,.ranking-record){padding-inline:3px}
 .ranking-record-line>span:first-child{text-align:right}
-@media(max-width:460px){.ranking-table col.record{width:47px}}
-.ranking-table col.ap-rank{width:22px}
-.ranking-table .ranking-conf-heading,.ranking-table .ranking-ap{white-space:nowrap;padding-inline:2px;letter-spacing:0}
-.ranking-table col.marbles{width:13%}
-.ranking-table col.sos{width:11%}
-.ranking-table col.combined{width:15%}
-.ranking-table col.combined-bar{width:8%}
+.ranking-table .ranking-ap{white-space:nowrap;padding-inline:2px;letter-spacing:0}
 .ranking-pager{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px;color:var(--muted);font-size:12px}
 .ranking-pager[hidden]{display:none}
-.season-progress{margin:0 0 24px}
-.season-progress-label{display:flex;justify-content:space-between;align-items:baseline;gap:4px 14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
-.season-progress-label label{font-weight:650;color:var(--ink)}
-.season-progress progress{display:block;width:100%;height:6px;margin-top:6px;appearance:none;border:0;border-radius:3px;background:var(--rule);overflow:hidden}
-.season-progress progress::-webkit-progress-bar{background:var(--rule)}
-.season-progress progress::-webkit-progress-value{background:var(--blue)}
-.season-progress progress::-moz-progress-bar{background:var(--blue)}
-.workspace.rankings-collapsed{grid-template-columns:minmax(0,1fr)}
-#ranking-show{margin-bottom:12px}
+.season-header:has(.season-progress:not([hidden])){border-bottom-color:transparent}
+.season-progress{position:absolute;inset-inline:0;bottom:-5px;padding-block:4px}
+#rankings-team-count{font-size:10px;font-weight:400;color:var(--muted)}
+#regular-season-progress-count{position:absolute;inset-inline-end:0;top:100%;visibility:hidden;pointer-events:none;white-space:nowrap;padding:4px 7px;border:1px solid var(--rule);border-radius:4px;background:var(--paper);color:var(--ink);font-size:11px}
+.season-progress:is(:hover,:focus-within) #regular-season-progress-count{visibility:visible}
+#rankings-team-count{margin-inline-start:4px;white-space:nowrap}
+.season-progress progress{display:block;width:100%;height:3px;appearance:none;border:0;background:#e8ecec;overflow:hidden}
+.season-progress progress:focus-visible{outline:1px solid var(--muted);outline-offset:2px}
+.season-progress progress::-webkit-progress-bar{background:#eef1ef}
+.season-progress progress::-webkit-progress-value{background:#6282df}
+.season-progress progress::-moz-progress-bar{background:#6282df}
+.workspace.rankings-collapsed{display:block}
+.rankings-collapsed .rankings{position:static;margin-bottom:24px}
+.rankings-collapsed .rankings :is(#rankings-team-count,.ranking-pager,.table-note,details){display:none}
 @media(max-width:900px){.workspace{display:block}.rankings{position:static;margin-bottom:30px}}
 @media(max-width:460px){.ranking-table th,.ranking-table td{padding-inline:3px}.ranking-table th{letter-spacing:0}.ranking-table td.number{font-size:12px;white-space:normal}}
 
@@ -155,7 +148,6 @@
   .masthead .report-links{flex-wrap:wrap}
   .ranking-table td.number{padding-inline:2px;font-size:10px;white-space:nowrap}
   .ranking-table .metric-rank{margin-inline-start:.1em}
-  .ranking-table col.marbles{width:max(13%,43px)}
   .ranking-hottest{font-size:9px;margin-right:1px}
 }
 .ranking-sos .metric-rank{margin-inline-start:.4em}
@@ -181,14 +173,33 @@ body[data-reseeded] .rule-strip span:first-child{display:none}
 [data-combined-band="5"]{--combined-band:#4e8a69}
 [data-combined-band="6"]{--combined-band:#307966}
 [data-combined-band="7"]{--combined-band:#185b50}
-.ranking-table tr.combined-cluster-start>td{border-top:2px solid #b1c0c0}
+.ranking-table #rankings-body td{border-top:0}
+.ranking-table #rankings-body tr:nth-child(10n+11) td{border-top:1px solid var(--rule)}
+.ranking-table #rankings-body tr.combined-cluster-start td{border-top:2px solid #b1c0c0}
+.ranking-table :where(#rankings-body > tr:nth-child(4n+3),#rankings-body > tr:nth-child(4n+4)){background:color-mix(in srgb,var(--ink) 2.5%,var(--paper))}
 .seed-controls{display:flex;flex-wrap:wrap;gap:0 14px}
 .compact-distribution{margin:4px 0 10px}
 .compact-distribution svg{display:block;width:100%;height:auto;max-height:86px}
 #ranking-combined-box svg{height:auto;max-height:none}
+#season-workspace{display:grid;grid-template-columns:12% minmax(0,1fr);gap:clamp(6px,1vw,16px);align-items:start}
+.rankings .section-heading{flex-wrap:wrap}
+.rankings-controls{display:flex;align-items:center;gap:6px;max-width:100%;min-width:0}
+#ranking-swarm-rail{min-width:0}
+.rankings-content{min-width:0}
+#season-workspace:not(.rankings-collapsed) .combined-marker{opacity:.32}
+#season-workspace:not(.rankings-collapsed) .combined-marker:is(.in-ranking-window,:hover,:focus-visible){opacity:1}
+#season-workspace:not(.rankings-collapsed) .combined-marker.in-ranking-window{transform:translateX(var(--swarm-focus-shift,0px))}
+#season-workspace:not(.rankings-collapsed) .in-ranking-window .combined-box-dot{transform-box:fill-box;transform-origin:center;transform:scale(1.35)}
+@media(prefers-reduced-motion:no-preference){
+  #season-workspace:not(.rankings-collapsed) .combined-marker,
+  #season-workspace:not(.rankings-collapsed) .combined-marker .combined-box-dot{transition:transform 140ms ease-out,opacity 140ms ease-out}
+}
+#season-workspace .rankings{position:static}
+#season-workspace:not(.rankings-collapsed) .rank-scroll{height:var(--rank-window-height);overflow-y:auto;scrollbar-gutter:stable}
+#season-workspace:not(.rankings-collapsed) .ranking-table thead{position:sticky;top:0;z-index:1;background:var(--paper)}
+#rankings-body tr{height:22px}
 .compact-distribution text{font:10px Segoe UI,system-ui,sans-serif;fill:var(--muted)}
 .combined-box-dot{stroke:#172a3a55;stroke-width:.7;pointer-events:none}.combined-marker{cursor:pointer}.combined-marker:is(:hover,:focus-visible) .combined-box-dot{stroke:var(--ink);stroke-width:2}
-.chart-loss{fill:#ae7a36}.chart-gain{fill:#547b9b}
 .ledger-table-wrap{overflow:visible;container-type:inline-size}
 .ledger-table-wrap .history-table{table-layout:fixed;min-width:0}
 .history-table col.ledger-opponent{width:40%}
@@ -204,7 +215,11 @@ body[data-reseeded] .rule-strip span:first-child{display:none}
 .ledger-table-wrap .history-table .margin-plot-cell{width:auto}
 .ledger-table-wrap .ledger-dotplot{width:100%;max-width:132px;margin-inline:auto}
 .history-table .game-matchup .game-context{margin:0}
-.ledger-big-win{color:var(--positive);font-size:9px;flex:none}
+.ledger-big-win{color:var(--positive);font-size:9px;grid-column:1;grid-row:1}
+.ledger-away,.ledger-neutral{color:var(--muted);font-size:.85em;margin-inline-end:.25em}
+.ledger-away,.ledger-neutral{font-weight:400}
+.ledger-legend-final{white-space:nowrap}
+.trim-exclusion{margin-inline-start:.3em;color:var(--muted);cursor:help}
 @container (max-width:580px){
   .ledger-table-wrap .history-table :is(th,td){padding-inline:2px;font-size:10px;overflow-wrap:anywhere}
   .history-table thead th small{font-size:8px}
@@ -218,19 +233,13 @@ body[data-reseeded] .rule-strip span:first-child{display:none}
 .ranking-selection-tools{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:4px 8px}
 #ranking-clear{min-height:30px;padding:4px 7px}
 
-.upcoming-games{margin-top:24px}
-.upcoming-games h3{margin-bottom:9px}
-.upcoming-table th,.upcoming-table td{padding:7px 10px;border-bottom:1px solid var(--rule)}
-.upcoming-table th{white-space:normal;text-transform:none;letter-spacing:0;font-size:11px}
-.upcoming-table td{font-size:12px;background:var(--white)}
-.upcoming-table td:last-child,.upcoming-opponent{font-weight:650}
-.upcoming-context{display:block;color:var(--muted);font-size:11px}
 
 /* Recover space around the controls while preserving row and input sizes. */
-#season-rankings .section-heading{margin-bottom:6px}
+#season-rankings .section-heading{margin:10px 0 2px;align-items:center}
+#rankings-title{font-weight:500}
+#rankings-title .rankings-season{margin-inline-end:.25em;color:var(--muted);font-size:.85em;font-weight:400;white-space:nowrap}
 .ranking-filters{margin-bottom:6px}
 .ranking-filters input{margin-bottom:0}
-.season-progress{margin-bottom:14px}
 .ranking-table th:has(#combined-formula){position:relative}
 #combined-formula{display:none;position:absolute;z-index:3;top:100%;right:0;padding:4px 8px;border-radius:4px;background:var(--ink);color:var(--white);white-space:nowrap;font:normal 12px/1.4 system-ui;letter-spacing:normal;text-transform:none}
 [data-rank-sort="combined"]:hover + #combined-formula,
@@ -252,25 +261,108 @@ body[data-reseeded] .rule-strip span:first-child{display:none}
 @media(max-width:520px){.trend-controls>.team-filter-row{grid-template-columns:repeat(2,minmax(0,1fr))}.team-filter-row button{justify-self:start}}
 
 .combined-box-dot[data-power=false]{opacity:.72}
-#ranking-combined-box svg:has([aria-pressed=true]) .combined-marker[aria-pressed=false] .combined-box-dot{opacity:.27}
+#ranking-combined-box svg:has([aria-pressed=true]) .combined-marker.outside-conference .combined-box-dot{opacity:.24}
 .combined-marker[aria-pressed=true] .combined-box-dot{opacity:1;stroke:var(--ink);stroke-width:2}
 
 .rank-button .ranking-marker{border:0;border-radius:0;vertical-align:baseline}
 
 .season-header{position:sticky;top:0;z-index:21;background:var(--paper);display:grid;grid-template-columns:auto minmax(0,1fr) auto;padding:8px 0}
-.season-header .report-links{flex-wrap:wrap;gap:4px 14px;min-width:0}
+.season-header .report-links{justify-content:flex-end;flex-wrap:wrap;gap:4px 14px;min-width:0}
 .season-header .season-menu .season-control{left:auto;right:0;max-height:calc(100dvh - 72px);overflow:auto}
 .season-header .season-control>label:not(:first-child){margin-top:8px}
 .season-header .trend-controls{min-width:0;margin-bottom:10px}
-.season-header .team-filter-row{display:grid;grid-template-columns:1fr}
 .season-header .trend-controls input{width:100%}
-html:has(.season-header){scroll-padding-top:86px}
-@media(max-width:760px){
+html:has(.season-header){scroll-padding-top:86px;scrollbar-gutter:stable}
+@media(max-width:620px){
   .season-header{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}
   .season-header .report-links{grid-column:1/-1;grid-row:2}
   .season-header .season-menu{grid-column:2;grid-row:1}
 }
 .season-menu-links{display:grid;gap:6px;border-top:1px solid var(--rule);margin-top:12px;padding-top:10px}
+
+.season-header .brand{margin:0;font-size:clamp(19px,3vw,24px);line-height:1.1;letter-spacing:normal}
+
+.combined-marker[aria-pressed=true] .combined-box-dot{transform-box:fill-box;transform-origin:center;transform:scale(1.8);stroke-width:1.2}
+.rankings-content .team-trends{margin:7px 0 9px}
+.about-page section{margin-block:24px}
+.about-page .masthead{align-items:baseline}
+.team-trends .season-trend{height:170px;margin:3px 0 2px}
+.team-trends .trend-heading{align-items:center}
+.team-trends .trend-heading{flex-direction:row;gap:6px}
+.ranking-table [data-rank-sort="combined"]{max-width:100%;white-space:normal;overflow-wrap:anywhere;letter-spacing:0;padding-inline:0}
+@container (max-width:320px){
+  .ranking-table thead button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+  .ranking-table td.number{padding-inline:1px;font-size:9px}
+  .ranking-table .ranking-record-line{grid-template-columns:2ch max-content 2ch 1.6ch}
+  .ranking-table .metric-rank{width:auto}
+}
+@container (max-width:225px){
+  .ranking-table td.number:has(.metric-rank){white-space:normal;overflow-wrap:normal}
+}
+.ranking-table [aria-sort] [data-rank-sort="combined"]::after{margin-left:1px}
+.history-table .game-row .game-matchup .game-context{display:grid;grid-template-columns:1.3ch 2.35ch var(--ledger-score-width,7ch);flex:none;margin-left:auto;text-align:left;font-variant-numeric:tabular-nums}
+.ledger-outcome{grid-column:2;grid-row:1}
+.ledger-score{grid-column:3;grid-row:1}
+.history-table .game-row .game-discussion{margin-left:0}
+.history-table .game-row .game-matchup .opponent-button{min-width:0}
+.season-trend .trend-balance-label{fill:var(--ink);font-weight:650}
+.upcoming-big-matchup{color:var(--positive);font-size:8px;margin-inline-end:4px}
+
+#tournament-filter-control[hidden]{display:none}
+
+.rank-button .ranking-school{font-weight:400}
+
+.combined-comet-tail{display:none;opacity:.45;pointer-events:none}
+.combined-marker.same-conference .combined-comet-tail{display:inline}
+.swarm-team-logo{pointer-events:none}
+.combined-marker.outside-conference .swarm-team-logo{opacity:.23}
+.combined-marker.has-team-logo .combined-box-dot{opacity:.35}
+.combined-marker.has-team-logo[aria-pressed=true] .combined-box-dot{opacity:1}
+.power-conference-average{cursor:help}
+.power-conference-average .combined-box-dot{stroke:var(--paper);stroke-width:1px;opacity:1}
+.power-conference-average:is(:hover,:focus-visible) .combined-box-dot{stroke:var(--ink)}
+
+
+
+.team-panel .history-heading{margin-bottom:3px}
+.team-panel .ledger-distribution{margin:0 0 3px}
+.team-panel .ledger-distribution svg{height:40px}
+.team-panel .ledger-interaction:empty{display:none}
+.team-panel .history-table thead th{padding-block:3px;line-height:1.15}
+.team-panel .history-table .history-section th{padding-block:4px 3px}
+.team-panel .history-table .game-row td{padding-block:3px}
+.team-panel .history-table :is(.game-row,.upcoming-row) td,.team-panel .history-table .history-section th{border-top:0}
+.team-panel .history-table :is(.game-row,.upcoming-row).ledger-month-start td{border-top:1px solid var(--rule)}
+.team-panel .history-table :where(.ledger-band){background:color-mix(in srgb,var(--ink) 2.5%,var(--paper))}
+.team-panel .ledger-dotplot{height:19px}
+@media(max-width:620px){.team-trends .season-trend{height:148px}}
+
+.ranking-table .ranking-context td{font-size:11px;color:var(--muted);border:0;padding-block:2px}
+.ranking-context-arrow{display:inline-block;width:1em;margin-inline-end:2px;color:inherit;font:700 17px/1 "Segoe UI Symbol",system-ui,sans-serif;text-align:center;vertical-align:-1px;-webkit-text-stroke:.4px currentColor}
+
+.ledger-distribution .distribution-zero{stroke:#d5dfe2}
+.ledger-distribution .distribution-whisker{stroke:#cbd4d7}
+.ledger-distribution .distribution-box{fill:#f0f3f3;stroke:#cbd4d7}
+.ledger-distribution .distribution-median{stroke:#aab8bd;stroke-width:1}
+
+.team-panel .history-table .upcoming-row td{padding-block:3px;color:var(--muted)}
+.team-panel .history-table .game-date{flex:0 0 39px;margin-inline-end:0}
+@media(max-width:620px){.team-panel .history-table .game-date{flex-basis:27px}}
+
+.team-panel .history-table .game-date{display:inline-grid;grid-template-columns:3.3ch auto;column-gap:.35ch}
+
+:is(.rankings-controls,.season-control,.trend-controls,.controls) :is(select,input[type="search"],input[type="number"]){
+  min-width:0;
+  max-width:100%;
+  padding:4px 5px;
+  border:1px solid var(--rule,#dce2e1);
+  border-radius:4px;
+  background:var(--paper,#f7f6f1);
+  color:var(--ink,#172a3a);
+  font:inherit;
+  font-size:11px;
+  font-weight:400;
+}
 
 .conference-overview{margin-top:24px}.conference-chart{height:490px}.conference-page .intro{padding-bottom:14px}@media(max-width:760px){.conference-chart{height:380px}}
 </style></head><body><div class="page conference-page">
