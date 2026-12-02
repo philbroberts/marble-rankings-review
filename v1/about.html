@@ -140,7 +140,8 @@
 .season-progress progress::-webkit-progress-value{background:#6282df}
 .season-progress progress::-moz-progress-bar{background:#6282df}
 .workspace.rankings-collapsed{display:block}
-.rankings-collapsed .rankings{position:static;margin-bottom:24px}
+.rankings-collapsed .rankings{position:static;margin-bottom:0}
+.rankings-collapsed .rank-scroll{border-bottom:0}
 .rankings-collapsed .rankings :is(#rankings-team-count,.ranking-pager,.table-note,details){display:none}
 @media(max-width:900px){.workspace{display:block}.rankings{position:static;margin-bottom:30px}}
 @media(max-width:460px){.ranking-table th,.ranking-table td{padding-inline:3px}.ranking-table th{letter-spacing:0}.ranking-table td.number{font-size:12px;white-space:normal}}
@@ -194,7 +195,7 @@ body[data-reseeded] .rule-strip span:first-child{display:none}
 #season-workspace:not(.rankings-collapsed) .combined-marker{opacity:.32}
 #season-workspace:not(.rankings-collapsed) .combined-marker:is(.in-ranking-window,:hover,:focus-visible){opacity:1}
 #season-workspace:not(.rankings-collapsed) .combined-marker.in-ranking-window{transform:translateX(var(--swarm-focus-shift,0px))}
-#season-workspace:not(.rankings-collapsed) .in-ranking-window .combined-box-dot{transform-box:fill-box;transform-origin:center;transform:scale(1.35)}
+#season-workspace:not(.rankings-collapsed) .in-ranking-window .combined-box-dot{transform-box:fill-box;transform-origin:center;transform:scale(1.45)}
 @media(prefers-reduced-motion:no-preference){
   #season-workspace:not(.rankings-collapsed) .combined-marker,
   #season-workspace:not(.rankings-collapsed) .combined-marker .combined-box-dot{transition:transform 140ms ease-out,opacity 140ms ease-out}
@@ -212,6 +213,9 @@ body[data-reseeded] .rule-strip span:first-child{display:none}
 .history-table col.ledger-opponent-balance,.history-table col.ledger-likelihood{width:10%}
 .history-table col.ledger-plot{width:15%}
 .history-table col.ledger-change{width:8%}
+.history-table:has(col.ledger-postgame) col.ledger-opponent-balance{width:9%}
+.history-table:has(col.ledger-postgame) col.ledger-plot{width:10%}
+.history-table:has(col.ledger-postgame) col.ledger-change,.history-table col.ledger-postgame{width:7%}
 .ledger-table-wrap .history-table :is(th,td){padding-inline:4px}
 .ledger-table-wrap .history-table th{white-space:normal}
 .ledger-table-wrap .history-table td:is(:first-child,.balance-cell,.result-likelihood){min-width:0;max-width:none}
@@ -241,7 +245,13 @@ body[data-reseeded] .rule-strip span:first-child{display:none}
 
 /* Recover space around the controls while preserving row and input sizes. */
 #season-rankings .section-heading{margin:10px 0 2px;align-items:center}
-#rankings-title{font-weight:500}
+:is(#rankings-title,#season-overview-title,#game-ledger-title){
+  font-family:inherit;
+  font-size:18px;
+  font-weight:500;
+  line-height:1.25;
+  letter-spacing:normal;
+}
 #rankings-title .rankings-season{margin-inline-end:.25em;color:var(--muted);font-size:.85em;font-weight:400;white-space:nowrap}
 .ranking-filters{margin-bottom:6px}
 .ranking-filters input{margin-bottom:0}
@@ -288,12 +298,15 @@ html:has(.season-header){scroll-padding-top:86px;scrollbar-gutter:stable}
 .season-header .brand{margin:0;font-size:clamp(19px,3vw,24px);line-height:1.1;letter-spacing:normal}
 
 .combined-marker[aria-pressed=true] .combined-box-dot{transform-box:fill-box;transform-origin:center;transform:scale(1.8);stroke-width:1.2}
-.rankings-content .team-trends{margin:7px 0 9px}
+.rankings-content > :is(.team-trends,.team-panel){margin:14px 0 0}
+.rankings-content :is(.section-heading,.trend-heading,.history-heading){padding:5px 8px;background:#dce6f7}
 .about-page section{margin-block:24px}
 .about-page .masthead{align-items:baseline}
 .team-trends .season-trend{height:170px;margin:3px 0 2px}
 .team-trends .trend-heading{align-items:center}
 .team-trends .trend-heading{flex-direction:row;gap:6px}
+.team-trends .trend-focus{stroke-width:3.8}
+.team-trends .trend-focus-halo{stroke-width:6}
 .ranking-table [data-rank-sort="combined"]{max-width:100%;white-space:normal;overflow-wrap:anywhere;letter-spacing:0;padding-inline:0}
 @container (max-width:320px){
   .ranking-table thead button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
@@ -345,10 +358,10 @@ html:has(.season-header){scroll-padding-top:86px;scrollbar-gutter:stable}
 .ranking-table .ranking-context td{font-size:11px;color:var(--muted);border:0;padding-block:2px}
 .ranking-context-arrow{display:inline-block;width:1em;margin-inline-end:2px;color:inherit;font:700 17px/1 "Segoe UI Symbol",system-ui,sans-serif;text-align:center;vertical-align:-1px;-webkit-text-stroke:.4px currentColor}
 
-.ledger-distribution .distribution-zero{stroke:#d5dfe2}
-.ledger-distribution .distribution-whisker{stroke:#cbd4d7}
-.ledger-distribution .distribution-box{fill:#f0f3f3;stroke:#cbd4d7}
-.ledger-distribution .distribution-median{stroke:#aab8bd;stroke-width:1}
+.ledger-distribution .distribution-zero{stroke:#bec9cb}
+.ledger-distribution .distribution-whisker{stroke:#d8e0df;stroke-width:.7}
+.ledger-distribution .distribution-box{fill:#f2f4f1;stroke:#d8e0df;stroke-width:.7}
+.ledger-distribution .distribution-median{stroke:#c4cecf;stroke-width:.7}
 
 .team-panel .history-table .upcoming-row td{padding-block:3px;color:var(--muted)}
 .team-panel .history-table .game-date{flex:0 0 39px;margin-inline-end:0}
@@ -389,7 +402,7 @@ html:has(.season-header){scroll-padding-top:86px;scrollbar-gutter:stable}
     <p>The Marble transfer method menu also offers two replays. The cap limits each game’s transfer to 30 marbles in either direction. Trimming drops each team’s highest and lowest transfers to date once it has played three games. Each replay uses its own balances to set future spreads.</p>
     <p>Only included Division I games affect the rankings, and final scoring includes overtime. Historical dates without reliable tipoff times use opening-day ratings for every prediction and apply transfers together at the end of the day.</p>
     <p>Sources include SportsDataverse’s ESPN-derived results and historical Division I membership. Team logos show current provider branding and may differ from historical designs.</p>
-    <p>Saved model snapshot <time>2026-11-29T16:54:03.855073+00:00</time>. Display values are rounded while calculations use saved precision.</p>
+    <p>Saved model snapshot <time>2026-12-02T04:36:26.600721+00:00</time>. Display values are rounded while calculations use saved precision.</p>
   </section>
 </main>
 </body>
