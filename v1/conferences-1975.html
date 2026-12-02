@@ -30,6 +30,8 @@
 .history-table .game-context{margin-top:3px}
 
 .history-table .margin-plot-heading{text-align:center}
+.history-table #ledger-averages :is(th,td){padding-block:2px;border-top:1px solid var(--rule);color:var(--muted);font-size:10px;font-weight:400;font-variant-numeric:tabular-nums}
+.history-table #ledger-averages .marble-value{color:var(--blue)}
 .history-table .margin-plot-cell{width:148px}
 .ledger-axis{stroke:#d9deda;stroke-width:1}
 .ledger-zero{stroke:#9ba9ad;stroke-width:1;stroke-dasharray:2 2}
@@ -44,9 +46,14 @@
 .trend-zone{fill:var(--zone-color);opacity:.45;pointer-events:none}
 .trend-zone-boundary{stroke:#849198;stroke-width:1;stroke-dasharray:4 4;pointer-events:none}
 .trend-big-wins{pointer-events:none}
-.trend-big-win-marker{stroke:#fff;stroke-width:1.4;pointer-events:visiblePainted}
+.trend-big-win-marker{fill:var(--positive);stroke:#fff;stroke-width:1.4;pointer-events:visiblePainted}
+.trend-big-win-marker:focus-visible{stroke:var(--ink);stroke-width:2}
 .trend-before-meeting{stroke-width:2}
-.trend-after-meeting{stroke-width:1;stroke-dasharray:3 3;opacity:.55}
+.trend-after-meeting{stroke-width:1;stroke-dasharray:3 3;opacity:.22}
+.trend-after-meeting.trend-opponent-spotlight{opacity:.85}
+.trend-after-meeting.trend-opponent-muted{opacity:.09}
+.season-trend .trend-scale-label{font-size:10px}
+.trend-game-readout{min-height:14px;color:var(--muted);font-size:10px;line-height:14px}
 .trend-big-win-leader{stroke:#829097;stroke-width:1}
 .season-trend .trend-big-win-score{fill:var(--ink);font-weight:700;paint-order:stroke;stroke:var(--paper);stroke-width:3;stroke-linejoin:round}
 
@@ -143,6 +150,7 @@
 
 .ranking-table td.number{white-space:normal}.metric-rank{display:inline-block;margin-inline-start:.33em;color:#62717a;font-size:.75em;font-style:italic}
 .ranking-table :is(.ranking-marbles,.ranking-sos){padding-inline:2px}
+.ranking-table .ranking-sos-ranking{text-align:start;padding-inline:2px}
 .ranking-table td:is(.ranking-marbles,.ranking-sos){white-space:nowrap}
 :is(.ranking-marbles,.ranking-sos) .metric-rank{width:3ch;text-align:right;margin-inline-start:.1em}
 @media(max-width:460px){
@@ -155,11 +163,20 @@
 .game-calculation-tooltip{position:fixed;z-index:20;width:min(570px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow:auto;margin:0;box-shadow:0 6px 24px #172a3a24}
 .game-calculation-tooltip .expectation{margin:8px 0 0}
 .game-calculation-tooltip .calculation{gap:8px}
-.ranking-table .ranking-bar-cell{padding-inline:3px}
-.ranking-combined-bar{display:block;position:relative;height:4px;pointer-events:none}
-.ranking-combined-bar::before{content:"";position:absolute;left:50%;top:0;height:4px;border-left:1px solid #829097}
-.ranking-combined-fill{position:absolute;left:50%;bottom:0;height:3px;width:var(--combined-bar-width);background:var(--combined-band,#829097);border-radius:1px;overflow:hidden}
-.ranking-combined-bar.is-negative .ranking-combined-fill{left:auto;right:50%}
+.ranking-table{--ranking-marbles-color:var(--blue);--ranking-sos-color:#974710}
+.marble-value,.history-table .marble-value{color:var(--blue)}
+.ranking-table td.ranking-marbles,.ranking-components-fill.marbles{color:var(--ranking-marbles-color)}
+.ranking-table td.ranking-sos,.ranking-components-fill.sos{color:var(--ranking-sos-color)}
+.ranking-components-col{width:clamp(24px,12%,92px)}
+.ranking-table .ranking-bar-cell{padding-inline:2px}
+.ranking-components-bar{display:block;position:relative;isolation:isolate;height:9px}
+.ranking-components-bar::before{content:"";position:absolute;left:50%;height:100%;border-left:1px solid #a6b2b7;transform:translateX(-50%)}
+.ranking-components-fill{--ranking-bar-color:color-mix(in srgb,currentColor 50%,white);position:absolute;top:50%;transform:translateY(-50%);height:5px;background:var(--ranking-bar-color);border-radius:1px}
+.ranking-components-fill.marbles{z-index:1}
+.ranking-components-fill.sos{height:7.5px}
+.ranking-components-fill.marbles:not(.is-negative),.ranking-components-fill.sos.is-negative{right:50%}
+.ranking-components-fill.sos:not(.is-negative),.ranking-components-fill.marbles.is-negative{left:50%}
+.ranking-components-fill.is-negative{background:repeating-linear-gradient(135deg,var(--ranking-bar-color) 0 2px,transparent 2px 3px)}
 .ranking-combined-tick{position:absolute;inset-block:0;left:var(--combined-tick-offset);width:1px;background:#fff9}
 .ranking-combined-bar.is-negative .ranking-combined-tick{left:auto;right:var(--combined-tick-offset)}
 
@@ -208,8 +225,8 @@ body[data-reseeded] .rule-strip span:first-child{display:none}
 .history-table col.ledger-opponent-balance,.history-table col.ledger-likelihood{width:10%}
 .history-table col.ledger-plot{width:15%}
 .history-table col.ledger-change{width:8%}
-.history-table:has(col.ledger-postgame) col.ledger-opponent-balance{width:9%}
-.history-table:has(col.ledger-postgame) col.ledger-plot{width:10%}
+.history-table:has(col.ledger-postgame) col.ledger-opponent{width:36%}
+.history-table:has(col.ledger-postgame) :is(col.ledger-balance,col.ledger-opponent-balance,col.ledger-plot,col.ledger-likelihood){width:8%}
 .history-table:has(col.ledger-postgame) col.ledger-change,.history-table col.ledger-postgame{width:7%}
 .ledger-table-wrap .history-table :is(th,td){padding-inline:4px}
 .ledger-table-wrap .history-table th{white-space:normal}
@@ -318,7 +335,7 @@ html:has(.season-header){scroll-padding-top:86px;scrollbar-gutter:stable}
 .ledger-score{grid-column:3;grid-row:1}
 .history-table .game-row .game-discussion{margin-left:0}
 .history-table .game-row .game-matchup .opponent-button{min-width:0}
-.season-trend .trend-balance-label{fill:var(--ink);font-weight:650}
+.season-trend .trend-balance-label{fill:var(--blue);font-weight:650}
 .upcoming-big-matchup{color:var(--positive);font-size:8px;margin-inline-end:4px}
 
 #tournament-filter-control[hidden]{display:none}
@@ -358,7 +375,8 @@ html:has(.season-header){scroll-padding-top:86px;scrollbar-gutter:stable}
 .ledger-distribution .distribution-box{fill:#f2f4f1;stroke:#d8e0df;stroke-width:.7}
 .ledger-distribution .distribution-median{stroke:#c4cecf;stroke-width:.7}
 
-.team-panel .history-table .upcoming-row td{padding-block:3px;color:var(--muted)}
+.team-panel .history-table .upcoming-row td{padding-block:3px}
+.team-panel .history-table .upcoming-row td:not(.marble-value){color:var(--muted)}
 .team-panel .history-table .game-date{flex:0 0 39px;margin-inline-end:0}
 @media(max-width:620px){.team-panel .history-table .game-date{flex-basis:27px}}
 
@@ -418,7 +436,7 @@ function conferenceValue(series,day){
 function conferenceReadout(id,day){
   const s=conferenceSeries.find(s=>s.id===id),date=new Date(day).toISOString().slice(0,10),value=conferenceValue(s,day);
   const swatch=node("span","team-swatch");swatch.style.background=s.color;
-  $("conference-readout").replaceChildren(swatch,node("strong","",s.name),node("span","",calendarDate(date,true)),node("strong","",fmt(value)+(conferenceMetric==="mean"?" marbles / team":" marbles total")),node("span","",s.teams+" teams"));
+  $("conference-readout").replaceChildren(swatch,node("strong","",s.name),node("span","",calendarDate(date,true)),node("strong","marble-value",fmt(value)+(conferenceMetric==="mean"?" marbles / team":" marbles total")),node("span","",s.teams+" teams"));
 }
 function emphasizeConferences(){
   const active=conferencePinned||conferenceHover,svg=$("conference-chart").querySelector("svg");

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Murray St · Seasons</title>
 <style>
+.marble-value{color:#294fd1}.sos-value{color:#974710}
 #champions-table tr{cursor:pointer}
 #champions-table tr:hover,#champions-table tr:has(.champion-select[aria-pressed="true"]){background:#edf1f7}
 .champion-select{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
@@ -58,10 +59,12 @@ function valueAt(s,day){let p=null;for(const point of s.points){if(point.day>day
 function readout(s,day){
   const p=valueAt(s,day),swatch=node("span");swatch.className="swatch";swatch.style.background=s.color;
   $("readout").replaceChildren(swatch,node("strong",s.label),node("span",p.date||"Season start"),node("strong",format(p.value)+" marbles"));
+  $("readout").lastElementChild.classList.add("marble-value");
   const opponent=s.opponent_trend;
   if(opponent){
     $("readout").append(node("span","Final opponent (dashed): "+opponent.name),
       node("strong",format(valueAt(opponent,day).value)+" marbles"));
+    $("readout").lastElementChild.classList.add("marble-value");
   }
   $("color-note").textContent=s.color_note;
 }
@@ -168,6 +171,8 @@ function renderTable(){
     const cells=isTeam?[s.season_label+(s.in_progress?" · in progress":""),s.coach_name||"Unavailable",String(s.games),String(s.wins),String(s.losses),s.win_pct===null?"—":percentFormat.format(s.win_pct),format(s.balance),String(s.rank),s.last_date||"—"]:[String(s.season)+(s.vacated?" *":""),s.name,String(s.games),String(s.wins),String(s.losses),percentFormat.format(s.win_pct),format(s.balance),s.sos==null?"\u2014":format(s.sos),s.combined==null?"\u2014":format(s.combined),s.seed==null?"\u2014":String(s.seed),s.final_opponent||"\u2014"];
     for(const [index,text] of cells.entries()){
       const cell=node("td",text);
+      if(index===(isTeam?6:5))cell.classList.add("marble-value");
+      if(!isTeam&&index===6)cell.classList.add("sos-value");
       if(!isTeam&&index===1){
         const dot=node("span");
         dot.className="swatch champion-team-dot";
