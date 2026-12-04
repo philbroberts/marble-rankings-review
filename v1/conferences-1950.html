@@ -125,6 +125,10 @@
 .ranking-record-line .ranking-big-wins{text-align:right}
 .rank-scroll{--rank-window-height:690px;container-type:inline-size;overflow-x:hidden}
 .ranking-table col:first-child{width:20%}
+@media(max-width:560px){
+  .ranking-table col:first-child{width:35%}
+  .ranking-table .rank-button{white-space:normal;overflow-wrap:anywhere}
+}
 .ranking-table :is(.ranking-record-heading,.ranking-record){padding-inline:3px}
 .ranking-record-line>span:first-child{text-align:right}
 .ranking-pager{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px;color:var(--muted);font-size:12px}
@@ -194,8 +198,8 @@ body[data-reseeded] .rule-strip span:first-child{display:none}
   #season-workspace:not(.rankings-collapsed) .combined-marker,
   #season-workspace:not(.rankings-collapsed) .combined-marker .combined-box-dot{transition:transform 140ms ease-out,opacity 140ms ease-out}
 }
-#season-workspace .rankings{position:static}
-#season-workspace:not(.rankings-collapsed) .rank-scroll{height:var(--rank-window-height);overflow-y:auto;scrollbar-gutter:stable}
+#season-workspace .rankings{position:static;margin-bottom:0}
+#season-workspace:not(.rankings-collapsed) .rank-scroll{max-height:var(--rank-window-height);overflow-y:auto;scrollbar-gutter:stable}
 #season-workspace:not(.rankings-collapsed) .ranking-table thead{position:sticky;top:0;z-index:1;background:var(--paper)}
 #rankings-body tr{height:22px}
 .compact-distribution text{font:10px Segoe UI,system-ui,sans-serif;fill:var(--muted)}
@@ -293,10 +297,18 @@ html:has(.season-header){scroll-padding-top:86px;scrollbar-gutter:stable}
 
 .combined-marker[aria-pressed=true] .combined-box-dot{transform-box:fill-box;transform-origin:center;transform:scale(1.8);stroke-width:1.2}
 .rankings-content > :is(.team-trends,.team-panel){margin:14px 0 0}
-.rankings-content :is(.section-heading,.trend-heading,.history-heading){min-height:40px;padding:5px 8px;align-items:center;background:#dce6f7}
+.page:has(#season-workspace){padding-bottom:12px}
+#season-team-trends{margin-top:10px}
+#season-team-trends-title{margin:0;font:500 18px/1.25 Segoe UI,system-ui,sans-serif}
+#season-team-chart svg{display:block;width:100%;height:182px}
+#season-team-chart text{fill:var(--muted);font:10px Segoe UI,system-ui,sans-serif}
+.season-team-line{fill:none;stroke-width:1;stroke-opacity:.44}
+.season-team-line:hover{stroke-width:2.4;stroke-opacity:1}
+.rankings-content{--section-bar-height:30px}
+.rankings-content :is(.section-heading,.trend-heading,.history-heading){min-height:var(--section-bar-height);padding:0 8px;align-items:center;background:#dce6f7}
 @media(max-width:560px){
-  #season-rankings .section-heading{padding-block:0 4px;background:linear-gradient(#dce6f7 40px,transparent 40px)}
-  #rankings-title{display:flex;flex-wrap:wrap;align-content:center;align-items:baseline;column-gap:4px;min-height:40px;flex-basis:100%}
+  #season-rankings .section-heading{padding-block:0 4px;background:linear-gradient(#dce6f7 var(--section-bar-height),transparent var(--section-bar-height))}
+  #rankings-title{display:flex;flex-wrap:wrap;align-content:center;align-items:baseline;column-gap:4px;min-height:var(--section-bar-height);flex-basis:100%}
   .rankings-controls{margin-inline-start:auto}
 }
 .about-page section{margin-block:24px}
@@ -331,6 +343,12 @@ html:has(.season-header){scroll-padding-top:86px;scrollbar-gutter:stable}
 .history-table .game-row .game-discussion{margin-left:0}
 .history-table .game-row .game-matchup .opponent-button{min-width:0}
 .season-trend .trend-balance-label{fill:var(--blue);font-weight:650}
+.waterfall-gain{fill:#6484dc}
+.waterfall-loss{fill:#bd7651}
+.waterfall-flat,.waterfall-connector{fill:#9ba9b0;stroke:#9ba9b0}
+.waterfall-total{fill:var(--blue)}
+.waterfall-big-win{fill:var(--positive);stroke:var(--paper);stroke-width:1.2}
+.waterfall-active :is(.waterfall-gain,.waterfall-loss,.waterfall-flat){stroke:var(--ink);stroke-width:1.3}
 .upcoming-big-matchup{color:var(--positive);font-size:8px;margin-inline-end:4px}
 
 #tournament-filter-control[hidden]{display:none}
