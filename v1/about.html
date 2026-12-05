@@ -128,7 +128,7 @@
 .ranking-record-dash{text-align:center}
 .ranking-record-losses{text-align:left}
 .ranking-record-line .ranking-big-wins{text-align:right}
-.rank-scroll{--rank-window-height:690px;container-type:inline-size;overflow-x:hidden}
+.rank-scroll{--rank-window-height:690px;position:relative;container-type:inline-size;overflow-x:hidden}
 .ranking-table col:first-child{width:20%}
 @media(max-width:560px){
   .ranking-table col:first-child{width:35%}
@@ -156,7 +156,7 @@
 @media(max-width:900px){.workspace{display:block}.rankings{position:static;margin-bottom:30px}}
 @media(max-width:460px){.ranking-table th,.ranking-table td{padding-inline:3px}.ranking-table th{letter-spacing:0}.ranking-table td.number{font-size:12px;white-space:normal}}
 
-.ranking-table td.number{white-space:normal}.metric-rank{display:inline-block;margin-inline-start:.33em;color:#62717a;font-size:.75em;font-style:italic}
+.ranking-table td.number{white-space:normal}.metric-rank{display:inline-block;margin-inline-start:.33em;color:#748189;font-size:.7em;font-style:italic}
 .ranking-table :is(.ranking-marbles,.ranking-sos){padding-inline:2px}
 .ranking-table td:is(.ranking-marbles,.ranking-sos){white-space:nowrap}
 :is(.ranking-marbles,.ranking-sos) .metric-rank{width:3ch;text-align:right;margin-inline-start:.1em}
@@ -243,7 +243,8 @@ body[data-reseeded] .rule-strip span:first-child{display:none}
 }
 
 .ranking-selection-tools{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:4px 8px}
-#ranking-clear{min-height:30px;padding:4px 7px}
+#ranking-clear{min-height:24px;padding:2px 7px}
+#season-rankings .rankings-controls select{padding-block:3px}
 
 
 /* Recover space around the controls while preserving row and input sizes. */
@@ -301,15 +302,9 @@ html:has(.season-header){scroll-padding-top:86px;scrollbar-gutter:stable}
 .season-header .brand{margin:0;font-size:clamp(19px,3vw,24px);line-height:1.1;letter-spacing:normal}
 
 .combined-marker[aria-pressed=true] .combined-box-dot{transform-box:fill-box;transform-origin:center;transform:scale(1.8);stroke-width:1.2}
-.rankings-content > :is(.team-trends,.team-panel){margin:14px 0 0}
+.rankings-content > :is(.team-trends,.team-panel,#ranking-scatter-panel){margin:14px 0 0}
 .page:has(#season-workspace){padding-bottom:12px}
-#season-team-trends{margin-top:10px}
-#season-team-trends-title{margin:0;font:500 18px/1.25 Segoe UI,system-ui,sans-serif}
-#season-team-chart svg{display:block;width:100%;height:182px}
-#season-team-chart text{fill:var(--muted);font:10px Segoe UI,system-ui,sans-serif}
-.season-team-line{fill:none;stroke-width:1;stroke-opacity:.44}
-.season-team-line:hover{stroke-width:2.4;stroke-opacity:1}
-.rankings-content{--section-bar-height:30px}
+.rankings-content{--section-bar-height:25.5px}
 .rankings-content :is(.section-heading,.trend-heading,.history-heading){min-height:var(--section-bar-height);padding:0 8px;align-items:center;background:#dce6f7}
 @media(max-width:560px){
   #season-rankings .section-heading{padding-block:0 4px;background:linear-gradient(#dce6f7 var(--section-bar-height),transparent var(--section-bar-height))}
@@ -318,17 +313,14 @@ html:has(.season-header){scroll-padding-top:86px;scrollbar-gutter:stable}
 }
 .about-page section{margin-block:24px}
 .about-page .masthead{align-items:baseline}
-.team-trends .season-trend{height:170px;margin:3px 0 2px}
+.team-trends .season-trend{height:320px;margin:3px 0 2px}
 .team-trends .trend-heading{align-items:center}
 .team-trends .trend-heading{flex-direction:row;gap:6px}
-#opponent-trend-panel:not([hidden]){display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
-#ranking-scatter svg{display:block;width:100%;height:170px;margin-top:3px}
+#season-overview-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ranking-scatter svg{display:block;width:100%;height:210px;margin-top:3px}
 #ranking-scatter text{fill:var(--muted);font:11px Segoe UI,system-ui,sans-serif}
 .scatter-point{fill:var(--muted);fill-opacity:.4}
 .scatter-selected{fill:var(--blue);stroke:var(--paper);stroke-width:1.5}
-@media(max-width:740px){
-  #opponent-trend-panel:not([hidden]){grid-template-columns:minmax(0,1fr)}
-}
 .team-trends .trend-focus{stroke-width:3.8}
 .team-trends .trend-focus-halo{stroke-width:6}
 .ranking-table [data-rank-sort="combined"]{max-width:100%;white-space:normal;overflow-wrap:anywhere;letter-spacing:0;padding-inline:0}
@@ -352,6 +344,30 @@ html:has(.season-header){scroll-padding-top:86px;scrollbar-gutter:stable}
 .waterfall-loss{fill:#bd7651}
 .waterfall-flat,.waterfall-connector{fill:#9ba9b0;stroke:#9ba9b0}
 .waterfall-total{fill:var(--blue)}
+.waterfall-conference-line{fill:none;stroke-width:1.25;stroke-opacity:.38;pointer-events:none}
+.waterfall-logo-leader{stroke-width:.8;stroke-opacity:.2}
+.waterfall-logo-selected .waterfall-logo-leader{stroke-width:1;stroke-opacity:.3}
+.waterfall-logo{cursor:pointer}
+.waterfall-logo:is(:hover,:focus-visible) image{filter:drop-shadow(0 0 2px var(--blue))}
+#conference-detail:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#conference-detail .trend-heading{min-height:25.5px;padding:0 8px;align-items:center;background:#dce6f7}
+#conference-detail h3{margin:0;font:500 18px/1.25 Segoe UI,system-ui,sans-serif}
+#conference-detail .season-trend{height:320px;margin:3px 0 2px}
+.conference-rankings .section-heading{display:flex}
+#conference-rankings-title{margin:0;font:500 18px/1.25 Segoe UI,system-ui,sans-serif}
+#conference-rankings-title .muted{font-size:.85em;font-weight:400}
+.conference-rankings .rank-scroll{max-height:330px;overflow-y:auto;scrollbar-gutter:stable}
+.conference-rankings thead{position:sticky;top:0;z-index:1}
+.conference-rankings col:first-child{width:36%}
+.conference-rankings tbody tr{height:22px}
+.conference-rankings tbody td{border-top:0}
+.conference-rankings tbody tr:nth-child(10n+11) td,.conference-rankings tbody tr[aria-current=true] td{border-top:1px solid var(--rule)}
+.conference-rankings tbody tr[aria-current=true] td{border-bottom:1px solid var(--rule)}
+.conference-rankings tbody tr:nth-child(4n+3):not([aria-current=true]),.conference-rankings tbody tr:nth-child(4n+4):not([aria-current=true]){background:color-mix(in srgb,var(--ink) 2.5%,var(--paper))}
+@media(max-width:720px){
+  #conference-detail:not([hidden]){grid-template-columns:minmax(0,1fr)}
+  #conference-detail .season-trend{height:290px}
+}
 .waterfall-big-win{fill:var(--positive);stroke:var(--paper);stroke-width:1.2}
 .waterfall-active :is(.waterfall-gain,.waterfall-loss,.waterfall-flat){stroke:var(--ink);stroke-width:1.3}
 .upcoming-big-matchup{color:var(--positive);font-size:8px;margin-inline-end:4px}
@@ -383,7 +399,7 @@ html:has(.season-header){scroll-padding-top:86px;scrollbar-gutter:stable}
 .team-panel .history-table :is(.game-row,.upcoming-row).ledger-month-start td{border-top:1px solid var(--rule)}
 .team-panel .history-table :where(.ledger-band){background:color-mix(in srgb,var(--ink) 2.5%,var(--paper))}
 .team-panel .ledger-dotplot{height:19px}
-@media(max-width:620px){.team-trends .season-trend{height:148px}}
+@media(max-width:620px){.team-trends .season-trend{height:290px}}
 
 .ranking-table .ranking-context td{font-size:11px;color:var(--muted);border:0;padding-block:2px}
 .ranking-context-arrow{display:inline-block;width:1em;margin-inline-end:2px;color:inherit;font:700 17px/1 "Segoe UI Symbol",system-ui,sans-serif;text-align:center;vertical-align:-1px;-webkit-text-stroke:.4px currentColor}
@@ -414,13 +430,55 @@ html:has(.season-header){scroll-padding-top:86px;scrollbar-gutter:stable}
   font-weight:400;
 }
 </style>
-</head>
+<style>.report-masthead{position:sticky;top:0;z-index:21;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 12px;padding:8px 0;border-bottom:1px solid #dce2e1;background:#f7f6f1;color:#172a3a}
+.report-masthead .brand{display:flex;align-items:center;gap:10px;margin:0;color:inherit;text-decoration:none;font:650 clamp(19px,3vw,24px)/1.1 Georgia,serif}
+.report-masthead .brand-dot{display:inline-block;flex:none;width:15px;height:15px;border-radius:50%;background:#294fd1;box-shadow:inset -4px -3px 0 #173390}
+.report-masthead .report-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 14px;min-width:0;font-size:12px}
+.report-masthead a[aria-current=page]{color:inherit;text-decoration:none;font-weight:650}
+.report-masthead .season-menu{position:relative}
+.report-masthead .season-menu>summary{display:block;cursor:pointer;list-style:none;padding:4px;line-height:1.4;min-height:0}
+.report-masthead .season-menu>summary::-webkit-details-marker{display:none}
+.report-masthead .season-control{position:absolute;right:0;left:auto;z-index:1;margin:0;min-width:min(280px,calc(100vw - 30px));max-height:calc(100dvh - 72px);overflow:auto;padding:12px;background:#f7f6f1;border:1px solid #c4cecf;border-radius:6px;box-shadow:0 5px 18px #172a3a22}
+.report-masthead .season-control>.controls{min-width:0}
+.report-masthead .season-control>label{display:block}
+.report-masthead .season-control>label:not(:first-child){margin-top:8px}
+.report-masthead .season-menu-links{display:grid;gap:6px;margin-top:10px}
+.report-masthead .season-menu-links:first-child{margin-top:0;border-top:0;padding-top:0}
+.report-masthead .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:620px){
+  .report-masthead{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}
+  .report-masthead .report-links{grid-column:1/-1;grid-row:2}
+  .report-masthead .season-menu{grid-column:2;grid-row:1}
+}
+</style></head>
 <body>
 <main class="page about-page">
-  <header class="masthead">
-    <h1>About Marble Rankings</h1>
-    <a href="index.html">Season rankings</a>
-  </header>
+  <header class="masthead season-header report-masthead">
+  <a class="brand" id="report-title" href="index.html"><span class="brand-dot" aria-hidden="true"></span>Marble Mania</a>
+  <nav class="report-links" aria-label="Main">
+    <a href="teams.html">Teams</a>
+    <a id="conferences-link" href="conferences.html">Conferences</a>
+    <a href="champions.html">Champions</a>
+    <a href="watch.html">Schedule</a>
+  </nav>
+  <details class="season-menu" id="season-menu">
+    <summary title="Report settings and links"><span aria-hidden="true">&#9776;</span><span class="sr-only">Report settings and links</span><span id="menu-mode" hidden></span></summary>
+    <div class="season-control">
+      
+      <nav class="season-menu-links" aria-label="More reports">
+        <a href="about.html" aria-current="page">About</a>
+        <a href="diagnostics.html">Diagnostics</a>
+        <a href="national-player-marbles-2026.html">Player marbles</a>
+        <a href="player-top50-2026.html">Top 50 player coverage</a>
+        <a href="michigan-2025-player-qa.html">Michigan player data QA</a>
+        <!--HOME_SIMULATION_LINKS-->
+      </nav>
+    </div>
+  </details>
+  
+</header>
+
+  <h1>About Marble Mania</h1>
   <section class="about" aria-labelledby="rankings">
     <h2 id="rankings">About the rankings</h2>
     <p>Combined equals Marbles plus weighted strength of schedule (SOS). SOS averages opponents’ marble balances, counting each game once. The SOS setting chooses between snapshot and pregame opponent balances.</p>
@@ -434,7 +492,7 @@ html:has(.season-header){scroll-padding-top:86px;scrollbar-gutter:stable}
     <p>The Marble transfer method menu also offers two replays. The cap limits each game’s transfer to 30 marbles in either direction. Trimming drops each team’s highest and lowest transfers to date once it has played three games. Each replay uses its own balances to set future spreads.</p>
     <p>Only included Division I games affect the rankings, and final scoring includes overtime. Historical dates without reliable tipoff times use opening-day ratings for every prediction and apply transfers together at the end of the day.</p>
     <p>Sources include SportsDataverse’s ESPN-derived results and historical Division I membership. Team logos show current provider branding and may differ from historical designs.</p>
-    <p>Saved model snapshot <time>2026-12-04T16:00:28.558086+00:00</time>. Display values are rounded while calculations use saved precision.</p>
+    <p>Saved model snapshot <time>2026-12-05T16:00:26.366943+00:00</time>. Display values are rounded while calculations use saved precision.</p>
   </section>
 </main>
 </body>

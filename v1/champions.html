@@ -26,9 +26,53 @@
   font-weight:400;
 }
 
+</style><style>.report-masthead{position:sticky;top:0;z-index:21;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 12px;padding:8px 0;border-bottom:1px solid #dce2e1;background:#f7f6f1;color:#172a3a}
+.report-masthead .brand{display:flex;align-items:center;gap:10px;margin:0;color:inherit;text-decoration:none;font:650 clamp(19px,3vw,24px)/1.1 Georgia,serif}
+.report-masthead .brand-dot{display:inline-block;flex:none;width:15px;height:15px;border-radius:50%;background:#294fd1;box-shadow:inset -4px -3px 0 #173390}
+.report-masthead .report-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 14px;min-width:0;font-size:12px}
+.report-masthead a[aria-current=page]{color:inherit;text-decoration:none;font-weight:650}
+.report-masthead .season-menu{position:relative}
+.report-masthead .season-menu>summary{display:block;cursor:pointer;list-style:none;padding:4px;line-height:1.4;min-height:0}
+.report-masthead .season-menu>summary::-webkit-details-marker{display:none}
+.report-masthead .season-control{position:absolute;right:0;left:auto;z-index:1;margin:0;min-width:min(280px,calc(100vw - 30px));max-height:calc(100dvh - 72px);overflow:auto;padding:12px;background:#f7f6f1;border:1px solid #c4cecf;border-radius:6px;box-shadow:0 5px 18px #172a3a22}
+.report-masthead .season-control>.controls{min-width:0}
+.report-masthead .season-control>label{display:block}
+.report-masthead .season-control>label:not(:first-child){margin-top:8px}
+.report-masthead .season-menu-links{display:grid;gap:6px;margin-top:10px}
+.report-masthead .season-menu-links:first-child{margin-top:0;border-top:0;padding-top:0}
+.report-masthead .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:620px){
+  .report-masthead{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}
+  .report-masthead .report-links{grid-column:1/-1;grid-row:2}
+  .report-masthead .season-menu{grid-column:2;grid-row:1}
+}
 </style></head><body><main class="page">
-<nav style="display:flex;flex-wrap:wrap;gap:16px"><a href="index.html">← Season rankings</a><a href="teams.html">Teams</a><a href="conferences.html">Conferences</a><a href="champions.html">Champions</a></nav>
-<div class="heading"><div><h1>Championship seasons</h1><p id="scope" class="muted"></p></div><details><summary aria-label="Season filters">☰ Seasons</summary><!--TEAM_PICKER--><div class="controls"><label for="champion">Season</label><div><select id="champion"><option value="">All champions</option></select><button id="reset" type="button" title="Clear highlight (Esc)">Clear highlight</button></div></div></details></div>
+<header class="masthead season-header report-masthead">
+  <a class="brand" id="report-title" href="index.html"><span class="brand-dot" aria-hidden="true"></span>Marble Mania</a>
+  <nav class="report-links" aria-label="Main">
+    <a href="teams.html">Teams</a>
+    <a id="conferences-link" href="conferences.html">Conferences</a>
+    <a href="champions.html" aria-current="page">Champions</a>
+    <a href="watch.html">Schedule</a>
+  </nav>
+  <details class="season-menu" id="season-menu">
+    <summary title="Report settings and links"><span aria-hidden="true">&#9776;</span><span class="sr-only">Report settings and links</span><span id="menu-mode" hidden></span></summary>
+    <div class="season-control">
+      <!--TEAM_PICKER--><div class="controls"><label for="champion">Season</label><div><select id="champion"><option value="">All champions</option></select><button id="reset" type="button" title="Clear highlight (Esc)">Clear highlight</button></div></div>
+      <nav class="season-menu-links" aria-label="More reports">
+        <a href="about.html">About</a>
+        <a href="diagnostics.html">Diagnostics</a>
+        <a href="national-player-marbles-2026.html">Player marbles</a>
+        <a href="player-top50-2026.html">Top 50 player coverage</a>
+        <a href="michigan-2025-player-qa.html">Michigan player data QA</a>
+        <!--HOME_SIMULATION_LINKS-->
+      </nav>
+    </div>
+  </details>
+  
+</header>
+
+<div class="heading"><div><h1>Championship seasons</h1><p id="scope" class="muted"></p></div></div>
 <p class="note">Every line follows one eventual winner’s marble balance through its championship season. All seasons start at zero; each line ends at its title game. Months and days align across years, including February 29 where present.</p>
 <div id="champions-chart" class="chart"></div><div id="readout" class="readout" aria-live="off"></div><p id="color-note" class="note"></p>
 <p class="note">2020: no tournament or champion. * Louisville won the 2013 final on court; its title was later vacated. Repeat champions retain school primary colors—highlight a year to distinguish them.</p>
