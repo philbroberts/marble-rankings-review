@@ -50,7 +50,7 @@
 <header class="masthead season-header report-masthead">
   <a class="brand" id="report-title" href="index.html"><span class="brand-dot" aria-hidden="true"></span>Marble Mania</a>
   <nav class="report-links" aria-label="Main">
-    <a href="teams.html">Teams</a>
+    <a id="teams-link" href="teams.html">Teams</a>
     <a id="conferences-link" href="conferences.html">Conferences</a>
     <a href="champions.html" aria-current="page">Champions</a>
     <a href="watch.html">Schedule</a>
@@ -164,7 +164,7 @@ function inspect(event){
   if(!found)return;hover=String(found.season);emphasize();readout(found,day);
   const cursor=$("champions-chart").querySelector(".cursor");cursor.setAttribute("x1",x(day));cursor.setAttribute("x2",x(day));cursor.setAttribute("visibility","visible");
 }
-$("scope").textContent=isTeam?D.series[0].season_label+" through "+D.series.at(-1).season_label+" · "+series.length+" available D-I seasons"+(series.some(s=>s.in_progress)?" · latest season in progress":""):D.first_season+"–"+D.last_season+" title years · "+D.seasons+" completed seasons · "+series.length+" on-court winners (2013 vacated)";
+$("scope").textContent=isTeam?D.series[0].season_label+" through "+D.series.at(-1).season_label+" · "+series.length+" available D-I seasons"+(series.some(s=>s.in_progress)?" · latest season in progress":""):D.first_season+"–"+D.last_season+" title years · "+(D.league==="nba"?series.length+" verified champions":D.seasons+" completed seasons · "+series.length+" on-court winners (2013 vacated)");
 if(isTeam)$("team-picker").addEventListener("change",event=>{location.href=event.target.value;});
 for(const s of [...series].reverse()){
   const option=node("option",s.label);option.value=s.season;$("champion").append(option);

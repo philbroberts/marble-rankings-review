@@ -167,15 +167,24 @@
   .ranking-hottest{font-size:9px;margin-right:1px}
 }
 .ranking-sos .metric-rank{margin-inline-start:.4em}
+#season-rankings.hide-metric-ranks .ranking-metric-position{display:none}
 .game-calculation-tooltip{position:fixed;z-index:20;width:min(570px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow:auto;margin:0;box-shadow:0 6px 24px #172a3a24}
-.game-calculation-tooltip .expectation{margin:8px 0 0}
-.game-calculation-tooltip .calculation{gap:8px}
+.game-calculation-tooltip{padding:12px 14px}
+.game-calculation-tooltip .explain-heading{gap:4px 12px;margin-bottom:2px}
+#calculation-transfer{white-space:nowrap;font-size:15px}
+#calculation-transfer-formula{margin:0 0 8px}
+.game-calculation-tooltip .calculation{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.game-calculation-tooltip .calc-value{font-size:16px}
+.game-calculation-tooltip .batch-note{margin:6px 0 0}
 .ranking-table{--ranking-marbles-color:var(--blue);--ranking-sos-color:#974710}
 .marble-value,.history-table .marble-value{color:var(--blue)}
 .ranking-table td.ranking-marbles{color:var(--ranking-marbles-color)}
 .ranking-table td.ranking-sos{color:var(--ranking-sos-color)}
-.ranking-table td:is(.ranking-marbles,.ranking-sos){--ranking-data-fill:color-mix(in srgb,currentColor 12%,transparent);background:linear-gradient(var(--ranking-data-fill),var(--ranking-data-fill)) left center / var(--ranking-data-width,0%) 74% no-repeat}
+.ranking-table td:is(.ranking-marbles,.ranking-sos){position:relative;--ranking-data-fill:color-mix(in srgb,currentColor 14%,transparent);background:linear-gradient(var(--ranking-data-fill),var(--ranking-data-fill)) left center / var(--ranking-data-width,0%) 74% no-repeat}
 .ranking-table td.ranking-marbles{background-position:right center}
+.ranking-table td.ranking-data-negative{--ranking-data-fill:transparent}
+.ranking-data-negative::before{content:"";box-sizing:border-box;position:absolute;inset-block:13%;left:0;width:var(--ranking-data-width);box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 32%,transparent);pointer-events:none}
+.ranking-marbles.ranking-data-negative::before{left:auto;right:0}
 .ranking-table .ranking-bar-cell{padding-inline:2px}
 
 .reseeded-control{margin-top:8px;width:fit-content;cursor:pointer}
@@ -184,13 +193,15 @@ body[data-reseeded] .rule-strip span:first-child{display:none}
 
 .ranking-table #rankings-body td{border-top:0}
 .ranking-table #rankings-body tr:nth-child(10n+11) td{border-top:1px solid var(--rule)}
+.rank-scroll-expanded #rankings-body tr:nth-child(5n+6):not(.ranking-reference) td{border-top:1px solid color-mix(in srgb,var(--rule) 60%,transparent)}
+.ranking-table #rankings-body tr.ranking-reference td{border-top:2px solid #87969e}
 .ranking-table #rankings-body tr[aria-current=true] td{border-block:1px solid var(--rule)}
 .ranking-table :where(#rankings-body > tr:nth-child(4n+3),#rankings-body > tr:nth-child(4n+4)){background:color-mix(in srgb,var(--ink) 2.5%,var(--paper))}
 .seed-controls{display:flex;flex-wrap:wrap;gap:0 14px}
 .compact-distribution{margin:4px 0 10px}
 .compact-distribution svg{display:block;width:100%;height:auto;max-height:86px}
 #ranking-combined-box svg{height:auto;max-height:none}
-#season-workspace{display:grid;grid-template-columns:12% minmax(0,1fr);gap:clamp(6px,1vw,16px);align-items:start}
+#season-workspace{display:grid;grid-template-columns:minmax(0,1fr) 12%;gap:clamp(6px,1vw,16px);align-items:start}
 .rankings .section-heading{flex-wrap:wrap}
 .rankings-controls{display:flex;align-items:center;gap:6px;max-width:100%;min-width:0}
 #ranking-swarm-rail{min-width:0}
@@ -205,6 +216,8 @@ body[data-reseeded] .rule-strip span:first-child{display:none}
 }
 #season-workspace .rankings{position:static;margin-bottom:0}
 #season-workspace:not(.rankings-collapsed) .rank-scroll{max-height:var(--rank-window-height);overflow-y:auto;scrollbar-gutter:stable}
+#season-workspace .rank-scroll.rank-scroll-expanded{max-height:none;overflow:visible;scrollbar-gutter:auto}
+#season-workspace .rank-scroll{scrollbar-color:#a1adb3 var(--paper);scrollbar-width:thin}
 #season-workspace:not(.rankings-collapsed) .ranking-table thead{position:sticky;top:0;z-index:1;background:var(--paper)}
 #rankings-body tr{height:22px}
 .compact-distribution text{font:10px Segoe UI,system-ui,sans-serif;fill:var(--muted)}
@@ -243,7 +256,10 @@ body[data-reseeded] .rule-strip span:first-child{display:none}
 }
 
 .ranking-selection-tools{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:4px 8px}
-#ranking-clear{min-height:24px;padding:2px 7px}
+#ranking-clear{min-height:20px;padding:0 5px;border:1px solid transparent;border-radius:4px;background:transparent;color:#304e75;font-size:11px;font-weight:600}
+#ranking-clear:not(:disabled):hover{background:#cbdaf0;border-color:#b6c8e3}
+#ranking-clear:focus-visible{outline:2px solid #456dae;outline-offset:-2px}
+#ranking-clear[hidden]{display:none}
 #season-rankings .rankings-controls select{padding-block:3px}
 
 
@@ -344,6 +360,9 @@ html:has(.season-header){scroll-padding-top:86px;scrollbar-gutter:stable}
 .waterfall-loss{fill:#bd7651}
 .waterfall-flat,.waterfall-connector{fill:#9ba9b0;stroke:#9ba9b0}
 .waterfall-total{fill:var(--blue)}
+.waterfall-record-line{fill:none;stroke:var(--blue);stroke-width:2.5}
+.waterfall-record-game{fill:var(--blue);stroke:var(--paper);stroke-width:1}
+.waterfall-active .waterfall-record-game{stroke:var(--ink);stroke-width:2}
 .waterfall-conference-line{fill:none;stroke-width:1.25;stroke-opacity:.38;pointer-events:none}
 .waterfall-logo-leader{stroke-width:.8;stroke-opacity:.2}
 .waterfall-logo-selected .waterfall-logo-leader{stroke-width:1;stroke-opacity:.3}
@@ -370,15 +389,38 @@ html:has(.season-header){scroll-padding-top:86px;scrollbar-gutter:stable}
 }
 .waterfall-big-win{fill:var(--positive);stroke:var(--paper);stroke-width:1.2}
 .waterfall-active :is(.waterfall-gain,.waterfall-loss,.waterfall-flat){stroke:var(--ink);stroke-width:1.3}
+.waterfall-game .waterfall-sos-drop{fill:#aeb7bc}
+.waterfall-game .waterfall-game-loss{stroke:#b62f39;stroke-width:1.4}
+.waterfall-game .waterfall-game-noncover{stroke:#bc671f;stroke-width:1.4}
+.waterfall-active :is(.waterfall-game-loss,.waterfall-game-noncover){stroke-width:2}
 .upcoming-big-matchup{color:var(--positive);font-size:8px;margin-inline-end:4px}
 
 #tournament-filter-control[hidden]{display:none}
 
 .rank-button .ranking-school{font-weight:400}
+.ranking-school-actions{display:flex;align-items:center;gap:2px}
+.ranking-school-actions .rank-button{flex:0 1 auto;width:auto;min-width:0;padding-inline-end:0}
+.ranking-favorite,#favorite-shortcut{border:0;background:transparent;color:#304e75;font:inherit}
+.ranking-favorite{flex:none;min-width:24px;min-height:24px;padding:0 3px 0 0;text-align:start;font-size:13px}
+.ranking-favorite[aria-pressed=true],#favorite-shortcut{color:#855900}
+#favorite-shortcut{padding:3px 5px;text-align:left}
+#favorite-shortcut[hidden]{display:none}
+.ranking-favorite:hover,#favorite-shortcut:hover{background:#dce6f7;border-radius:4px}
 
 .combined-comet-tail{display:none;opacity:.45;pointer-events:none}
 .combined-marker.same-conference .combined-comet-tail{display:inline}
 .swarm-team-logo{pointer-events:none}
+#history-body .trend-linked > td{background:#dce6f7}
+#calculation-margin-plot{display:none}
+@media(max-width:600px){
+  #calculation-margin-plot{display:block;max-width:180px}
+  .ledger-table-wrap .history-table{min-width:0}
+  .ledger-table-wrap .history-table col.ledger-opponent{width:64%}
+  .ledger-table-wrap .history-table :is(col.ledger-balance,col.ledger-opponent-balance,col.ledger-plot,col.ledger-likelihood,col.ledger-margin:nth-child(5)){display:none}
+  .ledger-table-wrap .history-table :is(col.ledger-margin:nth-child(4),col.ledger-change,col.ledger-postgame){width:12%}
+  .ledger-table-wrap .history-table :is(thead tr,.game-row,.upcoming-row)>:is(:nth-child(2),:nth-child(3),:nth-child(5),:nth-child(6),:nth-child(7)){display:none}
+  .ledger-table-wrap .history-table .game-row .game-context{display:grid;font-size:10px}
+}
 .combined-marker.outside-conference .swarm-team-logo{opacity:.23}
 .combined-marker.has-team-logo .combined-box-dot{opacity:.35}
 .combined-marker.has-team-logo[aria-pressed=true] .combined-box-dot{opacity:1}
@@ -401,8 +443,8 @@ html:has(.season-header){scroll-padding-top:86px;scrollbar-gutter:stable}
 .team-panel .ledger-dotplot{height:19px}
 @media(max-width:620px){.team-trends .season-trend{height:290px}}
 
-.ranking-table .ranking-context td{font-size:11px;color:var(--muted);border:0;padding-block:2px}
-.ranking-context-arrow{display:inline-block;width:1em;margin-inline-end:2px;color:inherit;font:700 17px/1 "Segoe UI Symbol",system-ui,sans-serif;text-align:center;vertical-align:-1px;-webkit-text-stroke:.4px currentColor}
+.ranking-table .ranking-context td{font-size:9px;font-style:italic;color:var(--muted);border:0;padding-block:2px}
+.ranking-context-arrow{display:inline-block;width:1em;margin-inline-end:2px;font-style:normal;text-align:center}
 
 .ledger-distribution .distribution-zero{stroke:#bec9cb}
 .ledger-distribution .distribution-whisker{stroke:#d8e0df;stroke-width:.7}
@@ -435,6 +477,11 @@ html:has(.season-header){scroll-padding-top:86px;scrollbar-gutter:stable}
 .watch-schedule :is(td,th){padding:3px 5px;border-bottom:1px solid var(--rule)}
 .watch-schedule td{font-size:11px}
 .watch-schedule th:first-child{width:52px}
+.watch-schedule :is(th,td):nth-child(2){width:68px;white-space:nowrap}
+@media(max-width:520px){
+  .watch-schedule :is(.watch-total,th:last-child,td:last-child){display:none}
+  .watch-schedule table{min-width:340px}
+}
 .watch-schedule th.watch-spread{width:54px}
 .watch-schedule th.watch-total{width:66px;white-space:normal}
 .watch-schedule td.watch-total{color:var(--blue);font-variant-numeric:tabular-nums}
@@ -474,7 +521,7 @@ html:has(.season-header){scroll-padding-top:86px;scrollbar-gutter:stable}
 <header class="masthead season-header report-masthead">
   <a class="brand" id="report-title" href="index.html"><span class="brand-dot" aria-hidden="true"></span>Marble Mania</a>
   <nav class="report-links" aria-label="Main">
-    <a href="teams.html">Teams</a>
+    <a id="teams-link" href="teams.html">Teams</a>
     <a id="conferences-link" href="conferences.html">Conferences</a>
     <a href="champions.html">Champions</a>
     <a href="watch.html" aria-current="page">Schedule</a>
@@ -511,7 +558,7 @@ html:has(.season-header){scroll-padding-top:86px;scrollbar-gutter:stable}
     </select></label>
   </div>
   <div class="history-scroll">
-    <table id="watch-table"><thead><tr><th scope="col">Date</th><th scope="col">Visitor</th><th scope="col">Home</th><th scope="col" class="number watch-spread" title="Projected spread for the home team. Bar length shows spread magnitude.">Spread</th><th scope="col" class="number watch-total" title="Sum of both teams’ current marble balances">Total marbles</th><th scope="col" class="watch-network">TV / stream</th><th scope="col" aria-label="Discussion">X</th></tr></thead><tbody id="watch-games"></tbody></table>
+    <table id="watch-table"><thead><tr><th scope="col">Date</th><th scope="col">Tip</th><th scope="col">Visitor</th><th scope="col">Home</th><th scope="col" class="number watch-spread" title="Projected spread for the home team. Bar length shows spread magnitude.">Spread</th><th scope="col" class="number watch-total" title="Sum of both teams’ current marble balances">Total marbles</th><th scope="col" class="watch-network">TV / stream</th><th scope="col" aria-label="Discussion">X</th></tr></thead><tbody id="watch-games"></tbody></table>
   </div>
   <p id="watch-empty" class="empty" hidden>No Division I matchups are listed for these dates in the saved schedule.</p>
   <p class="table-note" id="watch-note" aria-live="polite"></p>
@@ -556,7 +603,9 @@ const {today,end}=matchupWeek();
 const formatDate=date=>new Date(date+"T12:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"});
 const wholeMarbles=new Intl.NumberFormat("en-US",{maximumFractionDigits:0});
 const exactMarbles=new Intl.NumberFormat("en-US",{maximumFractionDigits:2});
-$("watch-dates").textContent=formatDate(today)+" – "+formatDate(end);
+const localTime=new Intl.DateTimeFormat(undefined,{hour:"numeric",minute:"2-digit"});
+const zone=localTime.resolvedOptions().timeZone;
+$("watch-dates").textContent=formatDate(today)+" – "+formatDate(end)+(zone?" · "+zone.replaceAll("_"," "):"");
 function tipoffTime(game){
   const time=Date.parse(game.tipoff);
   return Number.isFinite(time)?time:Infinity;
@@ -566,15 +615,21 @@ const matchups=weeklyMatchups(data.games,data.teams,today,end)
 const maxSpread=Math.max(1,...matchups.map(({spread})=>Math.abs(halfPoint(spread))));
 const watchFilter=$("watch-filter");
 const bigRule=$("watch-big-rule");
+if(data.league==="nba"){
+  bigRule.prepend(new Option("Both teams in the marble top 10","bothTop10"));
+  bigRule.value="bothTop10";
+}
 for(const {id,name} of data.conferences??[]){
   if(id!=="unassigned")$("watch-conferences").append(new Option(name,id));
 }
 const entries=[];
-for(const {date,home,away,neutral,spread,network} of matchups){
+for(const {date,home,away,neutral,spread,network,tipoff} of matchups){
   const row=$("watch-games").insertRow();
   const dateLabel=document.createElement("span");
   dateLabel.textContent=formatDate(date);
   row.insertCell().append(dateLabel);
+  const start=Date.parse(tipoff);
+  row.insertCell().textContent=Number.isFinite(start)?localTime.format(start):"TBD";
   for(const id of [away,home]){
     const team=data.teams[id];
     const cell=row.insertCell();
@@ -639,12 +694,15 @@ function applyWatchFilters(){
   const filter=watchFilter.value;
   const rule=bigRule.value;
   const top30=rule==="top30";
+  const bothTop10=rule==="bothTop10";
   const threshold=Number(rule);
-  const ruleLabel=top30?"Either team in the top 30 by marbles":"Both teams above "+threshold+" marbles before rounding";
+  const ruleLabel=bothTop10?"Both teams in the top 10 by marbles":
+    top30?"Either team in the top 30 by marbles":"Both teams above "+threshold+" marbles before rounding";
   let visible=0;
   let lastDate;
   for(const {date,dateLabel,row,mark,teams} of entries){
-    const big=top30?teams.some(team=>Number.isInteger(team.rank)&&team.rank<=30):
+    const big=bothTop10?teams.every(team=>Number.isInteger(team.rank)&&team.rank<=10):
+      top30?teams.some(team=>Number.isInteger(team.rank)&&team.rank<=30):
       teams.every(team=>team.balance>threshold);
     mark.hidden=!big;
     mark.title="Big matchup · "+ruleLabel;
