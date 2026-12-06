@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teams · Marble Mania NBA</title><style>.report-masthead{position:sticky;top:0;z-index:21;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 12px;padding:8px 0;border-bottom:1px solid #dce2e1;background:#f7f6f1;color:#172a3a}
+.report-masthead .brand{display:flex;align-items:center;gap:10px;margin:0;color:inherit;text-decoration:none;font:650 clamp(19px,3vw,24px)/1.1 Georgia,serif}
+.report-masthead .brand-dot{display:inline-block;flex:none;width:15px;height:15px;border-radius:50%;background:#294fd1;box-shadow:inset -4px -3px 0 #173390}
+.report-masthead .report-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 14px;min-width:0;font-size:12px}
+.report-masthead a[aria-current=page]{color:inherit;text-decoration:none;font-weight:650}
+.report-masthead .season-menu{position:relative}
+.report-masthead .season-menu>summary{display:block;cursor:pointer;list-style:none;padding:4px;line-height:1.4;min-height:0}
+.report-masthead .season-menu>summary::-webkit-details-marker{display:none}
+.report-masthead .season-control{position:absolute;right:0;left:auto;z-index:1;margin:0;min-width:min(280px,calc(100vw - 30px));max-height:calc(100dvh - 72px);overflow:auto;padding:12px;background:#f7f6f1;border:1px solid #c4cecf;border-radius:6px;box-shadow:0 5px 18px #172a3a22}
+.report-masthead .season-control>.controls{min-width:0}
+.report-masthead .season-control>label{display:block}
+.report-masthead .season-control>label:not(:first-child){margin-top:8px}
+.report-masthead .season-menu-links{display:grid;gap:6px;margin-top:10px}
+.report-masthead .season-menu-links:first-child{margin-top:0;border-top:0;padding-top:0}
+.report-masthead .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:620px){
+  .report-masthead{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}
+  .report-masthead .report-links{grid-column:1/-1;grid-row:2}
+  .report-masthead .season-menu{grid-column:2;grid-row:1}
+}
+</style></head><body><div class="page"><header class="masthead season-header report-masthead">
+  <a class="brand" id="report-title" href="index.html"><span class="brand-dot" aria-hidden="true"></span>Marble Mania NBA</a>
+  <nav class="report-links" aria-label="Main">
+    <a id="teams-link" href="teams.html" aria-current="page">Teams</a>
+    
+    <a href="champions.html">Champions</a>
+    <a href="watch.html">Schedule</a>
+  </nav>
+  <details class="season-menu" id="season-menu">
+    <summary title="Report settings and links"><span aria-hidden="true">&#9776;</span><span class="sr-only">Report settings and links</span><span id="menu-mode" hidden></span></summary>
+    <div class="season-control">
+      
+      <nav class="season-menu-links" aria-label="More reports">
+        
+        
+        
+        
+        
+        <a href="../index.html">College basketball</a>
+      </nav>
+    </div>
+  </details>
+  
+</header>
+<main><h1>Teams</h1><label for="school-history">Team</label> <select id="school-history"><option value="">Choose a team</option><option value="team-nba-1.html">Atlanta Hawks</option><option value="team-nba-2.html">Boston Celtics</option><option value="team-nba-17.html">Brooklyn Nets</option><option value="team-nba-30.html">Charlotte Hornets</option><option value="team-nba-4.html">Chicago Bulls</option><option value="team-nba-5.html">Cleveland Cavaliers</option><option value="team-nba-6.html">Dallas Mavericks</option><option value="team-nba-7.html">Denver Nuggets</option><option value="team-nba-8.html">Detroit Pistons</option><option value="team-nba-9.html">Golden State Warriors</option><option value="team-nba-10.html">Houston Rockets</option><option value="team-nba-11.html">Indiana Pacers</option><option value="team-nba-12.html">LA Clippers</option><option value="team-nba-13.html">Los Angeles Lakers</option><option value="team-nba-29.html">Memphis Grizzlies</option><option value="team-nba-14.html">Miami Heat</option><option value="team-nba-15.html">Milwaukee Bucks</option><option value="team-nba-16.html">Minnesota Timberwolves</option><option value="team-nba-3.html">New Orleans Pelicans</option><option value="team-nba-18.html">New York Knicks</option><option value="team-nba-25.html">Oklahoma City Thunder</option><option value="team-nba-19.html">Orlando Magic</option><option value="team-nba-20.html">Philadelphia 76ers</option><option value="team-nba-21.html">Phoenix Suns</option><option value="team-nba-22.html">Portland Trail Blazers</option><option value="team-nba-23.html">Sacramento Kings</option><option value="team-nba-24.html">San Antonio Spurs</option><option value="team-nba-28.html">Toronto Raptors</option><option value="team-nba-26.html">Utah Jazz</option><option value="team-nba-27.html">Washington Wizards</option></select></main></div><script>document.querySelector("#school-history").addEventListener("change",event=>{if(event.target.value)location.assign(event.target.value);});</script></body></html>
