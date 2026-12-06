@@ -167,6 +167,7 @@
   .ranking-hottest{font-size:9px;margin-right:1px}
 }
 .ranking-sos .metric-rank{margin-inline-start:.4em}
+.ranking-sos .sos-cluster-label{width:auto;white-space:nowrap}
 #season-rankings.hide-metric-ranks .ranking-metric-position{display:none}
 .game-calculation-tooltip{position:fixed;z-index:20;width:min(570px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow:auto;margin:0;box-shadow:0 6px 24px #172a3a24}
 .game-calculation-tooltip{padding:12px 14px}
@@ -256,10 +257,10 @@ body[data-reseeded] .rule-strip span:first-child{display:none}
 }
 
 .ranking-selection-tools{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:4px 8px}
-#ranking-clear{min-height:20px;padding:0 5px;border:1px solid transparent;border-radius:4px;background:transparent;color:#304e75;font-size:11px;font-weight:600}
-#ranking-clear:not(:disabled):hover{background:#cbdaf0;border-color:#b6c8e3}
-#ranking-clear:focus-visible{outline:2px solid #456dae;outline-offset:-2px}
-#ranking-clear[hidden]{display:none}
+:is(#ranking-clear,#ranking-compare,#ledger-range){min-height:20px;padding:0 5px;border:1px solid transparent;border-radius:4px;background:transparent;color:#304e75;font-size:11px;font-weight:600}
+:is(#ranking-clear,#ranking-compare,#ledger-range):not(:disabled):hover{background:#cbdaf0;border-color:#b6c8e3}
+:is(#ranking-clear,#ranking-compare,#ledger-range):focus-visible{outline:2px solid #456dae;outline-offset:-2px}
+:is(#ranking-clear,#ranking-compare,#ledger-range)[hidden]{display:none}
 #season-rankings .rankings-controls select{padding-block:3px}
 
 
@@ -307,6 +308,8 @@ body[data-reseeded] .rule-strip span:first-child{display:none}
 .season-header .season-control>label:not(:first-child){margin-top:8px}
 .season-header .trend-controls{min-width:0;margin-bottom:10px}
 .season-header .trend-controls input{width:100%}
+.report-menu-options{margin:10px 0 0;padding:4px 0 0;border:0;border-top:1px solid var(--rule)}
+.report-menu-options legend{padding:0 6px 0 0;color:var(--muted);font-size:11px;font-weight:600}
 html:has(.season-header){scroll-padding-top:86px;scrollbar-gutter:stable}
 @media(max-width:620px){
   .season-header{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}
@@ -397,6 +400,10 @@ html:has(.season-header){scroll-padding-top:86px;scrollbar-gutter:stable}
 
 #tournament-filter-control[hidden]{display:none}
 
+.rank-button:has(.ranking-marker-lane){display:flex;align-items:baseline}
+.ranking-marker-lane{flex:0 0 calc(1.5em + 15px);padding-inline-start:calc(var(--marker-indent)*.25em)}
+.ranking-marker-lane .team-swatch{margin-inline-end:0}
+.rank-button:has(.ranking-marker-lane) .ranking-school{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .rank-button .ranking-school{font-weight:400}
 .ranking-school-actions{display:flex;align-items:center;gap:2px}
 .ranking-school-actions .rank-button{flex:0 1 auto;width:auto;min-width:0;padding-inline-end:0}
@@ -431,16 +438,30 @@ html:has(.season-header){scroll-padding-top:86px;scrollbar-gutter:stable}
 
 
 .team-panel .history-heading{margin-bottom:3px}
+#ledger-range{max-width:100%}
+#comparison-panel{margin-top:14px}
+#comparison-title{margin:0;font:inherit;font-size:17px;font-weight:600}
+.comparison-controls{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0;font-size:11px}
+.comparison-controls label{max-width:100%}
+.comparison-controls select{max-width:100%}
+#comparison-margin{margin:6px 0;font-weight:600}
+#comparison-chart svg{display:block;width:100%;height:auto;font-size:10px;fill:var(--muted)}
+.comparison-table{width:100%;text-align:right;font-size:11px}
+.comparison-table th,.comparison-table td{padding:2px 5px}
+.comparison-table th:first-child{text-align:left}
+.comparison-team::before{content:"";display:inline-block;width:10px;height:2px;margin-inline-end:6px;vertical-align:middle;background:var(--comparison-line)}
 .team-panel .ledger-distribution{margin:0 0 3px}
 .team-panel .ledger-distribution svg{height:40px}
 .team-panel .ledger-interaction:empty{display:none}
-.team-panel .history-table thead th{padding-block:3px;line-height:1.15}
-.team-panel .history-table .history-section th{padding-block:4px 3px}
-.team-panel .history-table .game-row td{padding-block:3px}
+.team-panel .history-table thead th{padding-block:2px;line-height:1.15}
+.team-panel .history-table .history-section th{padding-block:2px}
+.team-panel .history-table :is(.game-row,.upcoming-row) td{padding-block:1px}
+.team-panel .history-table .ledger-context td{padding-block:2px;border:0;color:var(--muted);font-size:9px;font-style:italic}
+.team-panel .history-table .opponent-logo{width:15px;height:15px;margin-right:4px}
 .team-panel .history-table :is(.game-row,.upcoming-row) td,.team-panel .history-table .history-section th{border-top:0}
 .team-panel .history-table :is(.game-row,.upcoming-row).ledger-month-start td{border-top:1px solid var(--rule)}
 .team-panel .history-table :where(.ledger-band){background:color-mix(in srgb,var(--ink) 2.5%,var(--paper))}
-.team-panel .ledger-dotplot{height:19px}
+.team-panel .ledger-dotplot{height:16px}
 @media(max-width:620px){.team-trends .season-trend{height:290px}}
 
 .ranking-table .ranking-context td{font-size:9px;font-style:italic;color:var(--muted);border:0;padding-block:2px}
@@ -451,7 +472,10 @@ html:has(.season-header){scroll-padding-top:86px;scrollbar-gutter:stable}
 .ledger-distribution .distribution-box{fill:#f2f4f1;stroke:#d8e0df;stroke-width:.7}
 .ledger-distribution .distribution-median{stroke:#c4cecf;stroke-width:.7}
 
-.team-panel .history-table .upcoming-row td{padding-block:3px}
+@media(pointer:coarse){
+  .team-panel .history-table :is(.game-row,.upcoming-row) td{padding-block:3px}
+  .team-panel .history-table .opponent-button{min-height:22px}
+}
 .ledger-network{flex:0 0 auto;max-width:34%;overflow:hidden;text-overflow:ellipsis;color:var(--muted);font-size:10px}
 .team-panel .history-table .upcoming-row td:not(.marble-value){color:var(--muted)}
 .team-panel .history-table .game-date{flex:0 0 39px;margin-inline-end:0}
@@ -586,10 +610,14 @@ function matchupWeek(){
 }
 
 const bigMatchupThreshold=25;
+function matchupMargin(teamBalance,opponentBalance,venue,scale=10){
+  const advantage={home:3,away:-3,neutral:0}[venue];
+  return (teamBalance-opponentBalance)/scale+advantage;
+}
 function weeklyMatchups(games,teams,today,end){
   return games.filter(([date])=>date>=today&&date<=end).map(([date,home,away,neutral,tipoff,network])=>{
     const homeBalance=teams[home].balance,awayBalance=teams[away].balance;
-    const spread=(awayBalance-homeBalance)/10-(neutral?0:3);
+    const spread=-matchupMargin(homeBalance,awayBalance,neutral?"neutral":"home");
     const big=homeBalance>bigMatchupThreshold&&awayBalance>bigMatchupThreshold;
     return {date,home,away,neutral,tipoff,network,spread,big};
   });
@@ -659,7 +687,13 @@ for(const {date,home,away,neutral,spread,network,tipoff} of matchups){
   }
   const line=row.insertCell();
   line.className="number watch-spread";
-  line.textContent=displaySpread(spread);
+  const comparison=document.createElement("a");
+  const matchup=new URLSearchParams({team:home,opponent:away,venue:neutral?"neutral":"home"});
+  comparison.href="season-"+data.season+".html#"+matchup;
+  comparison.textContent=displaySpread(spread);
+  comparison.title="Compare "+data.teams[away].name+(neutral?" vs. ":" at ")+data.teams[home].name;
+  comparison.setAttribute("aria-label",comparison.title+" · projected home spread "+comparison.textContent);
+  line.append(comparison);
   line.style.setProperty("--watch-spread-width",(Math.abs(halfPoint(spread))/maxSpread*100)+"%");
   if(neutral){
     const site=document.createElement("span");

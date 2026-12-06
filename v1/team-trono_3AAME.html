@@ -82,6 +82,7 @@
 "use strict";
 const D=JSON.parse(document.getElementById("champions-data").textContent),$=id=>document.getElementById(id);
 const isTeam=Boolean(D.team_history);
+const isNbaTeam=isTeam&&D.league==="nba";
 const dayMs=86400000;
 const align=date=>Date.parse((Number(date.slice(5,7))>=7?"1999":"2000")+date.slice(4)+"T00:00:00Z");
 const calendar=day=>new Date(day).toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"});
@@ -164,7 +165,7 @@ function inspect(event){
   if(!found)return;hover=String(found.season);emphasize();readout(found,day);
   const cursor=$("champions-chart").querySelector(".cursor");cursor.setAttribute("x1",x(day));cursor.setAttribute("x2",x(day));cursor.setAttribute("visibility","visible");
 }
-$("scope").textContent=isTeam?D.series[0].season_label+" through "+D.series.at(-1).season_label+" · "+series.length+" available D-I seasons"+(series.some(s=>s.in_progress)?" · latest season in progress":""):D.first_season+"–"+D.last_season+" title years · "+(D.league==="nba"?series.length+" verified champions":D.seasons+" completed seasons · "+series.length+" on-court winners (2013 vacated)");
+$("scope").textContent=isTeam?D.series[0].season_label+" through "+D.series.at(-1).season_label+" · "+series.length+(isNbaTeam?" available NBA seasons":" available D-I seasons")+(series.some(s=>s.in_progress)?" · latest season in progress":""):D.first_season+"–"+D.last_season+" title years · "+(D.league==="nba"?series.length+" verified champions":D.seasons+" completed seasons · "+series.length+" on-court winners (2013 vacated)");
 if(isTeam)$("team-picker").addEventListener("change",event=>{location.href=event.target.value;});
 for(const s of [...series].reverse()){
   const option=node("option",s.label);option.value=s.season;$("champion").append(option);
@@ -201,7 +202,7 @@ function renderCoachStats(){
     $("coach-stats").append(row);
   }
 }
-if(isTeam)renderCoachStats();
+if(isTeam&&!isNbaTeam)renderCoachStats();
 function renderTable(){
   const ordered=[...series].sort((a,b)=>{
     const left=a[sortKey],right=b[sortKey];
@@ -214,6 +215,7 @@ function renderTable(){
     const tr=node("tr");tr.dataset.season=s.season;
     const cells=isTeam?[s.season_label+(s.in_progress?" · in progress":""),s.coach_name||"Unavailable",String(s.games),String(s.wins),String(s.losses),s.win_pct===null?"—":percentFormat.format(s.win_pct),format(s.balance),String(s.rank),s.last_date||"—"]:[String(s.season)+(s.vacated?" *":""),s.name,String(s.games),String(s.wins),String(s.losses),percentFormat.format(s.win_pct),format(s.balance),s.sos==null?"\u2014":format(s.sos),s.combined==null?"\u2014":format(s.combined),s.seed==null?"\u2014":String(s.seed),s.final_opponent||"\u2014"];
     for(const [index,text] of cells.entries()){
+      if(isNbaTeam&&index===1)continue;
       const cell=node("td",text);
       if(index===(isTeam?6:5))cell.classList.add("marble-value");
       if(!isTeam&&index===6)cell.classList.add("sos-value");
