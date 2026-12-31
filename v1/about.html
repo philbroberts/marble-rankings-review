@@ -46,6 +46,10 @@
 .ledger-expected{fill:#fff;stroke:#63727a;stroke-width:1.5}
 .ledger-actual{fill:#000;stroke:#000;stroke-width:.6}
 .ledger-actual.is-loss{fill:#b43840;stroke:#9d2931}
+.transfer-dotplot{display:block;width:78px;height:14px;margin:2px auto 0;overflow:visible}
+.transfer-zero{stroke:#9ba9ad;stroke-width:1}
+.transfer-gain{fill:#376c9c}
+.transfer-loss{fill:#b43840}
 
 .zone-nonconference{--zone-color:#e9dfc4}.zone-conference{--zone-color:#dbe8ef}.zone-ncaa{--zone-color:#d7e9dc}
 .trend-zone{fill:var(--zone-color);opacity:.45;pointer-events:none}
@@ -462,6 +466,7 @@ html:has(.season-header){scroll-padding-top:86px;scrollbar-gutter:stable}
   .ledger-table-wrap .history-table :is(col.ledger-margin:nth-child(4),col.ledger-change,col.ledger-postgame,col.ledger-snapshot-sos){width:12%}
   .ledger-table-wrap .history-table :is(thead tr,.game-row,.upcoming-row)>:is(:nth-child(2),:nth-child(3),:nth-child(5),:nth-child(6),:nth-child(7)){display:none}
   .ledger-table-wrap .history-table .game-row .game-context{display:grid;font-size:10px}
+  .ledger-table-wrap .history-table .transfer-dotplot{display:none}
 }
 .combined-marker.outside-conference .swarm-team-logo{opacity:.23}
 .combined-marker.has-team-logo .combined-box-dot{opacity:.35}
@@ -698,6 +703,7 @@ body:has(#marble-tour[open][data-metric="combined"]) .ranking-table th.ranking-c
   margin:7px 0; padding:4px 0 4px 9px; border-left:2px solid #6588b4;
   font:13px/1.45 system-ui,sans-serif; text-align:left; color:var(--ink); white-space:normal;
 }
+
 :is(.rankings-controls,.season-control,.trend-controls,.controls) :is(select,input[type="search"],input[type="number"]){
   min-width:0;
   max-width:100%;
@@ -1160,7 +1166,7 @@ html:is(.pila-full,.pila-companion) {
     <p>The Marble transfer method menu also offers two replays. The cap limits each game’s transfer to 30 marbles in either direction. Trimming drops each team’s highest and lowest transfers to date once it has played three games. Each replay uses its own balances to set future spreads.</p>
     <p>Only included Division I games affect the rankings, and final scoring includes overtime. Historical dates without reliable tipoff times use opening-day ratings for every prediction and apply transfers together at the end of the day.</p>
     <p>Sources include SportsDataverse’s ESPN-derived results and historical Division I membership. Team logos show current provider branding and may differ from historical designs.</p>
-    <p>Saved model snapshot <time>2026-12-30T16:59:36.404781+00:00</time>. Display values are rounded while calculations use saved precision.</p>
+    <p>Saved model snapshot <time>2026-12-31T14:57:26.419316+00:00</time>. Display values are rounded while calculations use saved precision.</p>
   </section>
 </main>
 </body>
